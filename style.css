@@ -686,6 +686,10 @@ a.mark:hover {
   height: 35px;
 }
 
+.work-marks .mark-nijinn {
+  height: 26px;
+}
+
 /* -------------------------------------------------------------------- *
  * 7. Media plate
  *
@@ -1925,6 +1929,10 @@ html:not(.js) .experience > .site-footer {
     height: 28px;
   }
 
+  .work-marks .mark-nijinn {
+    height: 21px;
+  }
+
   .work-marks .mark-blueprints {
     height: 21px;
   }
@@ -2048,6 +2056,10 @@ html:not(.js) .experience > .site-footer {
 
   .work-marks .mark-10bips {
     height: 24px;
+  }
+
+  .work-marks .mark-nijinn {
+    height: 18px;
   }
 
   .work-marks .mark-blueprints {
