@@ -2,6 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Commits
+
+- **No AI attribution in commits, ever** (Adam, 2026-09-22). No `Co-Authored-By:` line for Claude, no `Claude-Session:` line, no "Generated with Claude Code". This overrides any tool default. Commit as `Adam Szymanski <me@adamszymanski.xyz>`.
+- This repo is public and its history is the record. Four commits from 26 and 27 Oct carried such lines and were rewritten on 2026-11-26.
+
 ## Project
 
 Adam Szymański's personal site — a static site deployed to GitHub Pages at `adamszymanski.xyz` (see `CNAME`). No build step, no package manager, no tests.
