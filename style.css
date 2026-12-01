@@ -687,7 +687,11 @@ a.mark:hover {
 }
 
 .work-marks .mark-nijinn {
-  height: 26px;
+  height: 30px;
+  /* Its letters stand on 25.7 of 36: the tile and the j hang below them,
+     so centred in the row they float above the others' baseline. 11% of
+     its own height brings them down onto it at every size. */
+  transform: translateY(11%);
 }
 
 /* -------------------------------------------------------------------- *
@@ -1930,7 +1934,7 @@ html:not(.js) .experience > .site-footer {
   }
 
   .work-marks .mark-nijinn {
-    height: 21px;
+    height: 24px;
   }
 
   .work-marks .mark-blueprints {
@@ -2059,7 +2063,7 @@ html:not(.js) .experience > .site-footer {
   }
 
   .work-marks .mark-nijinn {
-    height: 18px;
+    height: 21px;
   }
 
   .work-marks .mark-blueprints {
