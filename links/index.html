@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adam Szymański: links</title>
+    <meta name="description" content="10bips on X, Adam on X, and the website." />
+    <link rel="canonical" href="https://adamszymanski.xyz/links/" />
+    <!-- Shared by hand from stories and bios, so it stays out of search. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#deebf3" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Adam Szymański: links" />
+    <meta property="og:description" content="10bips on X, Adam on X, and the website." />
+    <meta property="og:url" content="https://adamszymanski.xyz/links/" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Adam Szymański: prediction markets and market infrastructure" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@a_szymanski_" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      body {
+        background: var(--c-blue);
+      }
+
+      .links {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+        padding: 22px 24px 32px;
+      }
+
+      .links-logo {
+        display: inline-block;
+        padding: 10px 0;
+      }
+
+      .links-logo img {
+        height: 24px;
+        width: auto;
+      }
+
+      .links h1 {
+        margin-top: 14px;
+        font-size: 38px;
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.018em;
+        text-wrap: balance;
+      }
+
+      /* The locked photo. A checkbox holds the state, so it opens
+         without a script and from the keyboard. */
+      .locked {
+        position: relative;
+        margin-top: 20px;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: var(--c-stone);
+      }
+
+      .locked img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(22px);
+        transform: scale(1.14);
+        transition: filter 0.9s var(--easing-plate),
+          transform 0.9s var(--easing-plate);
+      }
+
+      .lock {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        cursor: pointer;
+        transition: opacity 0.3s, visibility 0.3s;
+      }
+
+      .lock span {
+        padding: 5px 10px;
+        font-size: 12px;
+        letter-spacing: -0.02em;
+        color: #000;
+        background: #fff;
+      }
+
+      .lock strong {
+        min-height: 48px;
+        padding: 0 24px;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 48px;
+        color: #fff;
+        background: #000;
+      }
+
+      #unlock:focus-visible ~ .lock strong {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
+      #unlock:checked ~ img {
+        filter: none;
+        transform: none;
+      }
+
+      #unlock:checked ~ .lock {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .caption {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        padding: 8px 12px;
+        font-size: 14px;
+        color: #000;
+        background: var(--c-blue);
+        opacity: 0;
+        transition: opacity 0.4s 0.5s;
+      }
+
+      #unlock:checked ~ .caption {
+        opacity: 1;
+      }
+
+      .link-list {
+        margin-top: 18px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .link-list a {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        min-height: 72px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--rule);
+        transition: background-color 0.2s;
+      }
+
+      .link-list b {
+        display: block;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      .link-list small {
+        display: block;
+        margin-top: 2px;
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--dim);
+      }
+
+      .link-list i {
+        font-style: normal;
+        font-size: 20px;
+      }
+
+      .link-list a:hover,
+      .link-list a:active {
+        background: var(--mark-bg);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .locked img,
+        .lock,
+        .caption {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page" data-theme="blue">
+      <div class="links">
+        <a class="links-logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+
+        <h1>You really <span class="mark">clicked&nbsp;that.</span></h1>
+
+        <div class="locked">
+          <input class="sr-only" type="checkbox" id="unlock" aria-label="Unlock the photo" />
+          <img src="/assets/links/whiteboard.webp" width="1200" height="900" alt="Adam in a black sweater, writing on a whiteboard full of math" />
+          <label class="lock" for="unlock">
+            <span>Explicit content</span>
+            <strong>Unlock for $0</strong>
+          </label>
+          <p class="caption">Explicit math. Fully clothed.</p>
+        </div>
+
+        <ul class="link-list">
+          <li>
+            <a href="https://x.com/tenbips">
+              <span><b>10bips on X</b><small>The one that won a thing.</small></span>
+              <i aria-hidden="true">→</i>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/a_szymanski_">
+              <span><b>Me on X</b><small>My thoughts, uncensored.</small></span>
+              <i aria-hidden="true">→</i>
+            </a>
+          </li>
+          <li>
+            <a href="https://adamszymanski.xyz/">
+              <span><b>My website</b><small>Ten open problems, no paywall.</small></span>
+              <i aria-hidden="true">→</i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>
