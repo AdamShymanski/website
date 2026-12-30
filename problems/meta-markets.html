@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A market on how wrong the market is · Open Problems</title>
+    <meta name="description" content="Layer one prices an event. Layer two prices whether layer one is right. Layer three prices layer two. Does the tower settle on the truth, on something else, or never?" />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/meta-markets.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="A market on how wrong the market is" />
+    <meta property="og:description" content="Layer one prices an event. Layer two prices whether layer one is right. The simplest towers are copies of the first market. The open question is the ones that are not." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/meta-markets.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>09
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 09 · Recursive meta-markets · 8&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">A market on how wrong the market is.</h1>
+        <p class="standfirst">
+          Layer one prices an event. Layer two prices whether layer one is
+          right. Layer three prices layer two. The simplest towers turn out to
+          be copies of the market underneath. The ones that are not might settle
+          on the truth, settle on something else, swing forever, or dissolve
+          into noise. I have not found anyone who knows which.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Theory</span>
+          <span class="tag">Simulation</span>
+          <span class="tag">My pick</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          A prediction market gives you a probability. The natural next question
+          is how much to trust it, and the prediction market answer to any
+          question is to open a market on it. So you open a second market on
+          whether the first one is right.
+        </p>
+        <p>
+          Then the same question applies to the second market, so you open a
+          third. You can keep going as long as you like. It stops being a
+          gimmick when traders start reading the layer above. If layer two says
+          layer one is too confident, people in layer one change their bets, and
+          then layer two has to change as well. Now it is a loop.
+        </p>
+        <p>
+          Four things could happen. The layers correct each other and the whole
+          tower settles on the truth, which would be a forecast that checks
+          itself. Or it settles on the wrong number and stays there. Or the
+          layers push each other back and forth and never settle. Or the noise
+          builds up until the top layer means nothing.
+        </p>
+        <p>
+          Someone has built a toy. In 2024 a play-money market on Manifold
+          stacked ten layers, each paying out the price of the one before. The
+          first layer was certain to pay, so every layer should have read close
+          to 100%. Prices fell layer by layer, to about 91% from layer six
+          onwards. Ten people traded it, nearly all in the first hour. The dull
+          reading is the likely one: closing each gap meant locking up money for
+          a month to earn a few per cent. It is still the only tower of more
+          than two layers I have found.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          The first question is what layer two pays on. It cannot be whether one
+          market had the right probability, because nobody ever sees that
+          number. It can be about a large group: over 5,000 layer-one markets,
+          does the average gap between the price and how often the event
+          happened stay under 3 points? Layer three then asks the same about a
+          large group of layer-two markets, so the tower gets expensive fast.
+          Information flows up, because each layer settles on the one below.
+          Incentives flow down, because anyone betting that layer one is wrong
+          has a reason to go and make it wrong.
+        </p>
+        <p>
+          Two layers already exist with real money. In 2024 Polymarket ran a $7
+          million market on which candidate Polymarket itself would favour the
+          day before the US election. It settled on a twelve-hour average of
+          Polymarket's own prices.
+        </p>
+        <p>
+          The obvious payout turns out to be a copy. Say layer two pays the
+          squared error of layer one, the usual score for a forecast. Once layer
+          one's price has been recorded, that payout is a fixed amount of cash
+          plus a fixed number of the original contracts. Anyone can build it out
+          of layer one, so layer one pins its price and learns nothing from it.
+          A layer adds something only when its payout cannot be built that way.
+          The 3-point question cannot.
+        </p>
+        <p>
+          There is a cousin that would be easier to sell: a VIX for prediction
+          markets, a contract on how much a probability will move before it
+          settles. The two are related. An honest price can only be expected to
+          move so much, so extra movement is a sign of error. Augenblick and
+          Rabin made that exact in 2021. The contract has been proposed, and
+          tried in small play-money markets.
+        </p>
+        <p>
+          Four things should decide how the tower behaves: how many traders
+          there are, how good their information is, how much liquidity sits at
+          each layer, and how correlated the traders are. Liquidity and
+          correlation are the two I would watch. Traders who err together can
+          settle the tower on the wrong number. Traders who react together, in
+          layers that push each other hard, can make it swing.
+        </p>
+        <p>
+          Robin Hanson noted that when markets predict later markets, it is a
+          hard question where in the chain to measure calibration, and he left
+          it there. This is my pick of the ten. This page is all I have
+          published on it, which is the largest gap between what I have thought
+          about and what I have said out loud.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          Start with what a layer can pay. Let <code>p</code> be the price of a
+          yes-or-no event at a chosen moment and <code>y</code> its outcome, 0
+          or 1. The squared error is <code>(p - y)² = p² + (1 - 2p)·y</code>,
+          because <code>y² = y</code>. Once <code>p</code> is recorded, that is
+          a straight line in <code>y</code>. So a contract on the Brier score,
+          the mean squared error, of recorded prices is a basket: some cash,
+          plus <code>1 - 2p</code> units of each event. Arbitrage ties its price
+          to the prices below it. Buying it is a bet that those prices are too
+          extreme, which a trader can already place by backing longshots and
+          selling favourites. A tower of such layers is one market under several
+          names. All of that holds from the moment <code>p</code> is recorded.
+          Before then the contract is worth the expected <code>p(1 - p)</code>
+          at that moment. That is a bet on how much the market will learn by
+          then, and it cannot be built from the event.
+        </p>
+        <p>
+          Movement works the same way. If a price is honest, its next move
+          cannot be predicted, and the expected sum of its squared moves from
+          now to settlement is exactly <code>p(1 - p)</code>. So a contract on
+          total movement has a fair value known the day it opens, and it too can
+          be rebuilt, from a fixed holding of the event plus a trading rule.
+          Movement beyond <code>p(1 - p)</code> is error, and you can measure it
+          with no second market at all. A layer that simply pays the price of
+          the layer below is the plainest copy of the three. It is worth that
+          price, less the cost of waiting, which is what a ten-layer play-money
+          tower on Manifold showed in 2024.
+        </p>
+        <p>
+          A layer is new only when its payout bends. "Does the calibration gap
+          of 5,000 markets stay under 3 points" bends, so it cannot be rebuilt
+          from the events. But look at what it prices. Take the gap as the
+          average price minus the share of events that happened. If every one of
+          the 5,000 prices is exactly right and the outcomes are independent, it
+          is about half a point and the contract is nearly sure to pay. Give the
+          outcomes one shared cause, weak enough that any two of them correlate
+          at 1%, and the same perfect prices miss the band half the time. A real
+          bias of two points in the same direction in every price, with
+          independent outcomes, does less damage than that. So this contract is
+          mostly a price on how much the events move together. Alone, it cannot
+          tell a biased market from an unlucky year. That is the effective count
+          <code>n_eff</code> of problem 04, applied to events instead of
+          traders.
+        </p>
+        <p>
+          Next, where linked layers come to rest. Take two LMSR books on the
+          same claim, with liquidity <code>b₁</code> and <code>b₂</code> and
+          different prices. An arbitrageur trades until they agree, and the
+          price they agree on has log-odds equal to the average of the two
+          starting log-odds, weighted by <code>b</code>. So a thick upper layer
+          whose traders err together drags the layer below it, and a thin one is
+          ignored. That gives the tower that settles on the wrong number a
+          formula.
+        </p>
+        <p>
+          When a layer is paid on another layer's price and not on the world,
+          there is older theory. Allen, Morris and Shin showed in 2006 that
+          traders paid on the next price lean too hard on what everyone already
+          knows, and the price ends up further from the truth than their own
+          average belief. Srinivasan, Karger and Chen show that honest reporting
+          can still be an equilibrium when a market pays on its own final
+          forecast. Peter Cotton argues in a 2026 draft that a chain is sound
+          only if an outside outcome anchors every stage. The Manifold tower had
+          an anchor only at the bottom.
+        </p>
+        <p>
+          What is open is everything with feedback in it. First, for payouts
+          that bend, I have not found the honest price written down, or a way to
+          split what is left over into error and correlation. Second, traders in
+          layer one will read layer two as news, not only as an arbitrage bound.
+          Take one round of trading across all layers as a map from prices to
+          prices. If the map is a contraction, Banach's theorem gives one
+          resting point, reached from any start. Yu and co-authors prove
+          convergence for risk-averse traders against a single market maker. I
+          have not found it for stacked layers whose traders learn from the
+          layer above. The liquidity ratio between layers is the obvious
+          parameter. Third, incentives flow down. Chen, Gao, Goldstein and Kash
+          studied one step of it in 2011: a trader paid elsewhere on this
+          market's price. Someone long "layer one is wrong" can go and make it
+          wrong, so each layer needs the manipulation ceiling of problem 07
+          measured against the layer above it.
+        </p>
+        <p>
+          The result worth having is a phase diagram. Axes: number of traders,
+          information quality, liquidity ratio between layers, trader
+          correlation. Regions: settles on the truth, settles somewhere else,
+          cycles, noise. It would work like the chart that tells you when water
+          is ice, liquid or steam. The smallest useful version is three layers
+          in code, with synthetic traders and two parameters to sweep. A
+          simulation gives you the one thing a real market never does, which is
+          the true probability. It has a weakness too. A diagram drawn from
+          invented traders describes the traders you invented, so it counts only
+          if the boundary stays put when you change their rules.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Pin down the contract, and check that it is not a copy. Payout,
+            horizon and the delay between layers all change the dynamics. If the
+            payout is a straight line in the outcomes, stop: you have a basket.
+          </li>
+          <li>
+            Work out what the contract is worth when every price is right, first
+            with independent outcomes and then with correlated ones. Any live
+            price has to be read against that baseline.
+          </li>
+          <li>
+            Build the three-layer toy. Synthetic traders, LMSR at each layer, an
+            arbitrageur between layers, and traders who read the layer above as
+            news. Sweep trader correlation and the liquidity ratio, and look for
+            a boundary. Then change the trader rules and see whether it moves.
+          </li>
+          <li>
+            Make it live and small on Manifold. "Will this year's markets, taken
+            together, be calibrated to within X points" is a real meta-market
+            and takes an afternoon to open. A 2024 market on whether Manifold's
+            own score would improve drew 27 traders, so there is a template.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          One stated payout that is not a copy, with its honest value written
+          down. A phase diagram showing where a tower built on it settles on the
+          truth and where it does not. And one live two-layer market to hold the
+          diagram against.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://manifold.markets/JiaheLiu/in-a-month-the-first-option-resolve" target="_blank" rel="noopener">The ten-layer market, 2024</a>
+            <span class="t">Manifold, play money</span>
+          </li>
+          <li>
+            <a class="a" href="https://polymarket.com/event/favorite-to-win-on-polymarket-day-before-election" target="_blank" rel="noopener">Polymarket, 2024</a>
+            <span class="t">a market settled on Polymarket's own price</span>
+          </li>
+          <li>
+            <a class="a" href="https://manifold.markets/thepurplebull/will-manifolds-calibration-improve" target="_blank" rel="noopener">A calibration market, 2024</a>
+            <span class="t">will Manifold's score improve</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.overcomingbias.com/p/meta-jury-markets" target="_blank" rel="noopener">Hanson, Meta Jury Markets</a>
+            <span class="t">the question he left open</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1093/qje/qjaa043" target="_blank" rel="noopener">Augenblick and Rabin, 2021</a>
+            <span class="t">how much an honest belief can move</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2510.15205" target="_blank" rel="noopener">Dalen, 2025</a>
+            <span class="t">a variance contract on a probability</span>
+          </li>
+          <li>
+            <a class="a" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7705802" target="_blank" rel="noopener">Adrian, Camerer and Camerer, 2026</a>
+            <span class="t">extra movement in real prices</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1093/rfs/hhj036" target="_blank" rel="noopener">Allen, Morris and Shin, 2006</a>
+            <span class="t">traders paid on the next price</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2306.04305" target="_blank" rel="noopener">Srinivasan, Karger and Chen, 2023</a>
+            <span class="t">markets that settle on themselves</span>
+          </li>
+          <li>
+            <a class="a" href="https://mechanisms.microprediction.org/papers/multi-stage-solicitation.html" target="_blank" rel="noopener">Cotton, 2026 draft</a>
+            <span class="t">why each stage needs an anchor</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2205.08913" target="_blank" rel="noopener">Yu and others, 2022</a>
+            <span class="t">when trading against one maker converges</span>
+          </li>
+          <li>
+            <a class="a" href="https://ojs.aaai.org/index.php/AAAI/article/view/7885" target="_blank" rel="noopener">Chen, Gao, Goldstein and Kash, 2011</a>
+            <span class="t">a trader paid elsewhere on this price</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/shadow-coordination.html">04 Thousands of traders, one opinion</a>
+            <span class="t">how to measure traders who err together</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/resolution-independence.html">06 The referee holds a position</a>
+            <span class="t">who settles the outcomes every layer is scored on</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/decision-selection-bias.html">
+          <span class="dir">Previous</span>08 Decision markets can answer the wrong question
+        </a>
+        <a class="next" href="/problems/combinatorial-makers.html">
+          <span class="dir">Next</span>10 The ifs in science have no price
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

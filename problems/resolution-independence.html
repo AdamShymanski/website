@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The referee holds a position · Open Problems</title>
+    <meta name="description" content="Polymarket's hardest disputes go to a token vote, and the voters can hold the outcome they are voting on. In nearly one in five disputes over a year, at least one did." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/resolution-independence.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="The referee holds a position" />
+    <meta property="og:description" content="Polymarket's hardest disputes go to a token vote, and the voters can hold the outcome they are voting on." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/resolution-independence.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>06
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 06 · Resolution independence · 7&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">The referee holds a position.</h1>
+        <p class="standfirst">
+          Polymarket's hardest disputes are settled by a vote of token holders,
+          and those voters can hold the outcome they are voting on. In nearly
+          one in five disputes over a year, at least one did.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Mechanism design</span>
+          <span class="tag">Auditable today</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          Someone has to decide who won the bet. On Polymarket most markets
+          settle without a fight. The hard ones go to a vote of people who hold
+          a crypto token called UMA, and nothing stops those voters from having
+          money on the outcome they are ruling on. Traders call that holding a
+          position.
+        </p>
+        <p>
+          It has gone wrong in public. In March 2025 a Ukraine market with $7
+          million of volume paid out Yes before any deal was signed, and an
+          analyst alleged that one holder had cast a quarter of the vote through
+          three accounts. In July 2025 a $237 million market on whether
+          Zelenskyy wore a suit closed as No after days of disputes. Critics
+          blamed the voting system both times. Whether any voter held a position
+          was not established in either case.
+        </p>
+        <p>
+          The rules are written by hand, and what counts as "a ceasefire" or
+          "wearing a suit" comes down to a sentence somebody typed. Checking
+          that sentence is the right first filter, but I do not think it is the
+          bottleneck. The bottleneck is how settlement is run: who proposes the
+          answer and how a dispute gets decided. A market with a perfectly clear
+          rule can still settle badly.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          The system is called an optimistic oracle. Someone proposes an answer,
+          anyone can dispute it, and a dispute that cannot be cleared up goes to
+          a vote. Voters earn more when they match the majority, on the theory
+          that the honest answer is the one everybody expects everybody else to
+          give. The idea is Vitalik Buterin's, from 2014. It works while voters
+          have more to lose from a discredited token than to gain from any
+          single market. When the money still riding on one market is larger
+          than the cost of controlling the vote, the guarantee is gone. Trading
+          volume does not tell you that. Open positions do.
+        </p>
+        <p>
+          A central referee does not escape this. Kalshi writes its own rules
+          and settles its own markets, and an affiliate of Kalshi trades on
+          them. When Iran's supreme leader was killed at the end of February
+          2026, Kalshi's $54 million market on his leaving office paid at the
+          last price traded before his death, under a clause in the rules.
+          Kalshi refunded fees and losses, and was sued anyway. One company in
+          place of a token vote changes who the referee is. The position is
+          still there.
+        </p>
+        <p>
+          Most fixes patch the vote and keep the same judges. Carroll
+          mechanisms, from Philip Brown and Connor McCormick, change how the
+          judgment gets made. Alongside a claim you trade each argument against
+          it, and whether that argument matters. Apply that to a resolution rule
+          and its reading gets a price, so ambiguity could show up as a number
+          before it turns into a dispute. The 2026 paper is a research agenda
+          with code. It says plainly that the authors have not yet made the core
+          mechanics work without opening new attacks. And a market on the
+          reading of a rule would need a referee of its own.
+        </p>
+        <p>
+          Everything else sits on top of settlement. A better market maker or a
+          better interface is worth less while the layer underneath could be
+          bought.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          The failure condition is short. Take a voter with a stake worth
+          <code>V</code> in the oracle token, who gains <code>M</code> if the
+          false answer wins. Let <code>π</code> be the chance that this vote
+          decides the result, and <code>λ</code> the share of <code>V</code>
+          they expect to lose by lying, through penalties and a falling token.
+          Lying pays when <code>π·M &gt; λ·V</code>. UMA's penalty for a wrong
+          vote is about a tenth of a per cent of the stake. So nearly all of
+          <code>λ</code> is the fall in the token's price, and I have not seen
+          that measured. The token only falls if the lie wins, so that loss
+          carries the same <code>π</code>. For a holder large enough to decide
+          the vote, the test is simply <code>M</code> against the token's fall
+          times <code>V</code>.
+        </p>
+        <p>
+          For the whole oracle, UMA's own documents state the target: the cost
+          of corrupting a vote must stay above the profit from corrupting it.
+          The cost is the price of enough tokens to win, which is 65% of those
+          voting. The profit is whatever rides on the answer. The cost does not
+          grow just because one market grows, so with a fixed stake there is a
+          size above which the guarantee ends. Liu, Yang and co-authors set
+          3,029 disputed Polymarket markets against the stake behind the vote.
+          For 24 of them, the gain from a false answer called for more stake
+          than all of UMA's voters had.
+        </p>
+        <p>
+          Both conditions are too kind, because they assume the attacker has to
+          buy the vote. Buterin's P + ε attack, from 2015, shows a cheaper way.
+          An outsider promises every voter who backs its answer a little more
+          than the reward for matching the majority, payable only if that answer
+          loses. Voting for that answer is now the better choice whatever the
+          others do. Everyone takes the offer, the answer wins, and the outsider
+          pays nothing. So matching the majority protects nothing alone. The
+          stake, the penalty and the token price have to do the work.
+        </p>
+        <p>
+          Recent changes work around the edges of this. UMIP-189, passed in
+          2025, approved an oracle contract that Polymarket manages and uses to
+          limit who may propose an answer. Since November 2026 a council run by
+          Risk Labs, the foundation behind UMA, sees disputes first. It can
+          settle two kinds without a vote: a question asked too early, and one
+          that an earlier ruling already answers. UMA expects that to clear most
+          disputes, though in the first week most still went to the vote. And
+          that vote is concentrated. Bloomberg found that nine wallets cast
+          about half of all the tokens voted on Polymarket disputes over three
+          years, almost always on the winning side. Polymarket has contradicted
+          a vote once that I found. In June 2024 it said UMA had got a market on
+          Barron Trump wrong, and said it would refund the Yes side itself.
+        </p>
+        <p>
+          One open direction is disclosure. Voters prove they have no exposure,
+          which can be checked on-chain and beaten with a second wallet. Another
+          is AI proposers, which UMA has tested off-chain. In one study the best
+          model matched the vote in 232 of 259 past disputes. AI proposers swap
+          a problem of motive for a problem of shared error once similar models
+          also trade the market.
+        </p>
+        <p>
+          The formal side has had the least work, though some bounds exist.
+          Augur's paper shows its design holds while the token is worth at least
+          three times the open interest. Liu, Yang and co-authors prove a
+          version for each market: the stake must be at least the possible gain
+          divided by the share of votes needed to win. It assumes a backup judge
+          who always punishes the wrong side, which UMA does not have. Both
+          papers stop at the same place, and say so. With no single true
+          outcome, Liu and co-authors write, punishing voters for missing it "is
+          not well-defined".
+        </p>
+        <p>
+          Here is the smallest version of the missing case. A rule has two
+          honest readings. Of the honest stake <code>H</code>, a share
+          <code>s</code> reads it one way and <code>1 - s</code> the other.
+          Under a simple majority, an attacker who wants the minority reading
+          needs a stake of only <code>(2s - 1)·H</code>. With a clear rule they
+          would need all of <code>H</code>. At <code>s = 0.55</code> that is a
+          tenth of the price. And they cannot be punished afterwards, because
+          they voted for a reading that honest people hold too. A supermajority
+          rule raises the price and adds a new failure, a vote that no side can
+          win. So the security of an unclear market depends on <code>s</code>. I
+          have not found <code>s</code> measured before a dispute, or a bound
+          that includes it.
+        </p>
+        <p>
+          Two things come close to measuring it. A 2026 study of 800,000
+          Polymarket markets could rank dispute risk from the wording of the
+          rule at launch, far better than chance. And when there is no answer to
+          check, Srinivasan, Karger and Chen show how a market can pay on its
+          own final forecast and still reward honesty. Neither is a bound.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Take the bound from Liu, Yang and co-authors and add one parameter:
+            the share of honest voters who read the rule each way. It needs no
+            data and no permission.
+          </li>
+          <li>
+            Estimate that share on past disputes. Sort them into disputes about
+            a fact and disputes about wording, a split I have not seen
+            published. For the wording ones, the vote tallies are public.
+          </li>
+          <li>
+            Extend the audits. The Wall Street Journal found that in nearly one
+            in five disputes over a year, at least one voter held a position. A
+            November 2026 paper by Guangzhe Wang found that voters whose linked
+            wallets hold a position tend to vote for it, but that removing those
+            votes changed no result. Two checks are left: positions in wallets
+            nobody has linked yet, and what the token's price did after each
+            contested vote, which is most of <code>λ</code>.
+          </li>
+          <li>
+            Build a toy market where the reading of the rule is itself traded,
+            then watch what its price does as the event approaches. Decide first
+            who settles it.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          Either a size bound that still holds when the rule can be read two
+          ways, with the split measured on real disputes, or an audit of the
+          wallets nobody had linked to a voter that says what share of hidden
+          positions its method would catch, whatever it finds.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://decrypt.co/329210/polymarket-rules-no-237m-bet-zelenskyys" target="_blank" rel="noopener">Decrypt, 2025</a>
+            <span class="t">the suit market</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.theblock.co/post/348171" target="_blank" rel="noopener">The Block, 2025</a>
+            <span class="t">the Ukraine market and the quarter of the vote</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.financemagnates.com/fintech/polymarkets-arbitration-model-faces-conflict-of-interest-questions/" target="_blank" rel="noopener">Finance Magnates</a>
+            <span class="t">the Wall Street Journal finding, summarised</span>
+          </li>
+          <li>
+            <a class="a" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7703118" target="_blank" rel="noopener">Wang, 2026</a>
+            <span class="t">who votes, and what they hold</span>
+          </li>
+          <li>
+            <a class="a" href="https://insidetheoddsx.substack.com/p/who-decides-a-disputed-polymarket" target="_blank" rel="noopener">Inside the Odds, 2026</a>
+            <span class="t">the council's first week, counted</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.moneyweb.co.za/news/international/nine-crypto-whales-dominate-polymarket-disputes-worth-billions/" target="_blank" rel="noopener">Bloomberg, via Moneyweb, 2026</a>
+            <span class="t">nine wallets and half the vote</span>
+          </li>
+          <li>
+            <a class="a" href="https://blog.ethereum.org/2014/03/28/schellingcoin-a-minimal-trust-universal-data-feed" target="_blank" rel="noopener">Buterin, 2014</a>
+            <span class="t">paying voters to match the majority</span>
+          </li>
+          <li>
+            <a class="a" href="https://blog.ethereum.org/2015/01/28/p-epsilon-attack" target="_blank" rel="noopener">Buterin, 2015</a>
+            <span class="t">the bribe that costs nothing</span>
+          </li>
+          <li>
+            <a class="a" href="https://docs.uma.xyz/protocol-overview/dvm-2.0" target="_blank" rel="noopener">UMA voting docs</a>
+            <span class="t">the penalty and the 65% threshold</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2611.31866" target="_blank" rel="noopener">Liu, Yang and others, 2026</a>
+            <span class="t">the stake a market needs</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1501.01042" target="_blank" rel="noopener">Augur</a>
+            <span class="t">a token worth three times open interest</span>
+          </li>
+          <li>
+            <a class="a" href="https://github.com/UMAprotocol/UMIPs/blob/master/UMIPs/umip-189.md" target="_blank" rel="noopener">UMIP-189</a>
+            <span class="t">the oracle contract Polymarket manages</span>
+          </li>
+          <li>
+            <a class="a" href="https://discourse.uma.xyz/t/uma-upgrade-implementing-the-dispute-router/2326" target="_blank" rel="noopener">UMA dispute router, 2026</a>
+            <span class="t">the council that sees disputes first</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.theblock.co/post/302171/polymarket-contradicts-umas-resolution-on-barron-trumps-involvement-with-djt-token" target="_blank" rel="noopener">The Block, 2024</a>
+            <span class="t">Polymarket contradicts a vote</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.theblock.co/post/391678/kalshi-ceo-defends-khamenei-market-design-after-backlash-says-platform-will-reimburse-all-fees" target="_blank" rel="noopener">The Block, 2026</a>
+            <span class="t">the Kalshi market on Iran's leader</span>
+          </li>
+          <li>
+            <a class="a" href="https://blog.uma.xyz/articles/inside-umas-optimistic-truth-bot" target="_blank" rel="noopener">UMA truth bot</a>
+            <span class="t">an AI proposer, tested off-chain</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2604.15674" target="_blank" rel="noopener">Wen, Zhou and Huang, 2026</a>
+            <span class="t">language models against 259 past disputes</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2610.29578" target="_blank" rel="noopener">Mahrous and Di Pietro, 2026</a>
+            <span class="t">dispute risk read off the rule at launch</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2306.04305" target="_blank" rel="noopener">Srinivasan, Karger and Chen, 2023</a>
+            <span class="t">paying honestly with no answer to check</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2601.01013" target="_blank" rel="noopener">Brown and McCormick, 2026</a>
+            <span class="t">Carroll mechanisms</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/manipulation-ceiling.html">07 The thermometer paid $34,000</a>
+            <span class="t">the same limit when the source is a sensor</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/subsidies.html">01 Quiet markets are on life support</a>
+            <span class="t">why the rule is still worth paying for</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/shadow-coordination.html">04 Thousands of traders, one opinion</a>
+            <span class="t">what happens when the oracle and the traders share a model</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/wash-trading.html">
+          <span class="dir">Previous</span>05 Some of the volume is decoration
+        </a>
+        <a class="next" href="/problems/manipulation-ceiling.html">
+          <span class="dir">Next</span>07 The thermometer paid $34,000
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

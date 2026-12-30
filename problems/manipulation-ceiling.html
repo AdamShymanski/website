@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The thermometer paid $34,000 · Open Problems</title>
+    <meta name="description" content="A Paris weather sensor jumped twice and the Polymarket bets that needed it reportedly paid about $34,000. What it costs to fool a source should cap what anyone can win from it." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/manipulation-ceiling.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="The thermometer paid $34,000" />
+    <meta property="og:description" content="What it costs to fool a source should cap what anyone can win from it. I found no platform that publishes that cost." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/manipulation-ceiling.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>07
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 07 · The manipulation ceiling · 6&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">The thermometer paid $34,000.</h1>
+        <p class="standfirst">
+          In April 2026 a Paris weather sensor jumped on two evenings, and the
+          Polymarket bets that needed those jumps reportedly paid about $34,000.
+          One bet turned $119 into $21,398. Météo-France filed a tampering
+          complaint. The $34,000 is the prize. I could not find what it would
+          cost to fool the sensor.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Security</span>
+          <span class="tag">Catalogue project</span>
+          <span class="tag">Immediately useful</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          Every market settles against some measurement in the world. A
+          temperature reading, a vote count, an official announcement. If
+          corrupting that measurement costs less than one person can gain from
+          it, someone eventually tries.
+        </p>
+        <p>
+          In Paris, someone may have. In April 2026 Polymarket's temperature
+          markets for the city settled on one weather station, and its readings
+          jumped on two evenings. A hair dryer was rumoured and never confirmed.
+          Polymarket kept the results and moved to another station.
+        </p>
+        <p>
+          Bitcoin is the bigger case. Polymarket runs markets on where the price
+          will be in five minutes. A 2026 paper estimates that 821 accounts took
+          about $8.2 million in two months, in rounds where the price was pushed
+          just before the deadline. Polymarket switched to an average over the
+          last minute, which is harder to push, and the pattern largely
+          disappeared.
+        </p>
+        <p>
+          So each source has a cost to fool, and that cost should cap what one
+          attacker can win from it, across all their accounts. I found no
+          platform that publishes these costs.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          For a market that settles on source S, the corruption cost of S is
+          what an attacker pays to move it to the value they want, counting the
+          risk of being caught. No attacker should be able to win more than
+          that. I call it the manipulation ceiling, and a market above it is an
+          invitation. My guess is that physical sensors are at the cheap end of
+          the range.
+        </p>
+        <p>
+          The idea is old in finance. Kumar and Seppi showed in 1992 how a
+          trader profits by holding a contract and pushing the price it settles
+          on. US law has had the rule in words since 2000: an exchange may list
+          only contracts that are not readily susceptible to manipulation. In
+          2026 staff at the CFTC, the derivatives regulator, applied it to event
+          contracts and asked how well each source resists manipulation. What I
+          have not found is the numbers.
+        </p>
+        <p>
+          The rule has two sides. The cost of an attack belongs to the source.
+          The prize depends on book depth, position limits and contract design.
+          A platform has to look at both before it scales. And the route to very
+          large markets runs through sources that are expensive to corrupt:
+          official statistics with legal penalties behind them, averages over
+          time, medians of many independent measurements.
+        </p>
+        <p>
+          An institution is not expensive just because it is an institution. In
+          November 2025 a Polymarket market on whether Russia would take the
+          town of Myrnohrad, with about $1.3 million bet, settled on a map
+          published by a think tank, the Institute for the Study of War. The map
+          showed an advance for a few hours. ISW called it an unauthorised edit
+          and removed it. The weak point was one person with edit rights.
+        </p>
+        <p>
+          A related failure gets less attention. The rarer an event looks, the
+          more a market pays when it happens, and the better the reason to cause
+          it. Abram Demski set out three versions of the problem and solved two.
+          The third is still open, as far as I know.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          State the rule exactly. For a source <code>S</code>, let
+          <code>C(S)</code> be the cheapest way to make it report the value an
+          attacker wants: the direct cost, plus the chance of being caught times
+          the penalty. That is Becker's 1968 model of crime, applied to a data
+          source. Let <code>W(S)</code> be the most one attacker can take from
+          every market that settles on <code>S</code>: what their positions pay
+          once the outcome is forced, minus what those positions cost to buy.
+          The markets are safe while <code>W(S) &lt; C(S)</code>.
+        </p>
+        <p>
+          <code>W</code> can be read off the book. Against an LMSR maker with
+          liquidity <code>b</code> it is at most <code>b·ln(1/p)</code> for an
+          outcome priced at <code>p</code>. On an order book it is the sum, over
+          every offer the attacker can take, of size times one minus price, and
+          offers that arrive later count too. <code>C</code> is the side I have
+          not found published. It is also not one number. An insider pays less
+          than an outsider, as the edited war map of November 2025 showed. So
+          every entry needs a named attacker and a range, and the one that
+          counts is the cheapest attacker you cannot rule out.
+        </p>
+        <p>
+          Treat corruption cost as a security parameter and let the market state
+          a limit, the way a bridge states a load limit. For a single sensor it
+          is the cost of interfering with it. For a median of <code>k</code>
+          independent sources, moving the answer anywhere you like means
+          corrupting the cheapest <code>⌈k/2⌉</code> of them, half rounded up.
+          The limit grows as you add sources that are as hard to corrupt as the
+          ones you have. Add a few cheap ones and it can fall. Either way you
+          can estimate it before launch.
+        </p>
+        <p>
+          There is a catch. Many contracts pay on a line, such as 21°C or
+          higher. When the true value sits close to the line, the attacker does
+          not need to move the median far, and one corrupted source can be
+          enough however many you have. Sources that share a supplier are not
+          independent to begin with.
+        </p>
+        <p>
+          Averaging over time works the same way, and here there is one measured
+          point. When the five-minute Bitcoin contract moved to a 60-second
+          average, a push in the last ten seconds moved the settlement price a
+          sixth as far as before. That was enough to end the trade. In the 79
+          days before the switch, the wallets the paper flags made $7.4 million
+          on pushed rounds. In the 79 days after, the same wallets made $8,000.
+        </p>
+        <p>
+          What is missing is a catalogue of corruption costs for the sources
+          these markets use. On-chain price oracles are the exception, since
+          attack costs and profits have been estimated there. The first half of
+          the catalogue now exists: a 2026 study sorts 800,000 Polymarket
+          markets by the kind of source they settle on. The cost column is
+          empty. I also found no accepted method for sources that are
+          institutions, where the cost is reputation and law.
+        </p>
+        <p>
+          The link with problem 03 is half worked out. Ottaviani and Sørensen in
+          2007, and Chakraborty and Das in 2016, model traders who can change
+          the outcome they bet on. I have not found a model with both channels
+          in it: a market that moves its outcome through belief, and one large
+          enough to pay for corrupting its own source.
+        </p>
+        <p>
+          The closest empirical work is the 2026 paper on five-minute Bitcoin
+          markets, by Dai, Jia and Yu. It covers one contract over two months
+          and measures what the attackers took. I have not found what each
+          attack cost them, and their takings leave out what they lost on the
+          exchange where they pushed the price. Rasooly and Rozzi's 817-market
+          experiment asks a different question, which is how long a push to the
+          market's own price lasts.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Catalogue the sources actually in use. Weather stations, official
+            statistics, sports data feeds, on-chain price oracles, maps and
+            pages one person can edit. For each, name the cheapest plausible
+            attacker and estimate a range for what moving it would cost.
+          </li>
+          <li>
+            Compare every estimate with the most one attacker could have won
+            across all their accounts, given the order book and position limits.
+            Any market where the prize was larger is a live finding. Tell the
+            platform first.
+          </li>
+          <li>
+            Work out how much of a median's protection survives when sources
+            share a supplier, or when the true value sits close to the line.
+            Then check the platforms that rely on one.
+          </li>
+          <li>
+            Try the version of the rare event problem that Demski left open.
+            Read Shi, Conitzer and Guo (2009) first, who studied the same
+            incentive.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          A published table of resolution sources. Each row has an attacker, a
+          cost range, and the most that could have been won on that source. It
+          is unglamorous and immediately useful, and it would change how markets
+          get sized.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://www.npr.org/2026/04/23/nx-s1-5797876/polymarket-paris-weather-bet" target="_blank" rel="noopener">NPR, 2026</a>
+            <span class="t">the Paris sensor</span>
+          </li>
+          <li>
+            <a class="a" href="https://decrypt.co/365276/french-weather-agency-alerts-police-to-sensor-interference-after-35k-polymarket-payouts" target="_blank" rel="noopener">Decrypt, 2026</a>
+            <span class="t">the Paris payouts, counted</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2606.31675" target="_blank" rel="noopener">Dai, Jia and Yu, 2026</a>
+            <span class="t">the five-minute Bitcoin markets</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1111/j.1540-6261.1992.tb04667.x" target="_blank" rel="noopener">Kumar and Seppi, 1992</a>
+            <span class="t">manipulating the price a contract settles on</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.law.cornell.edu/cfr/text/17/38.200" target="_blank" rel="noopener">17 CFR 38.200</a>
+            <span class="t">not readily susceptible to manipulation</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.cftc.gov/csl/26-08/download" target="_blank" rel="noopener">CFTC Letter 26-08</a>
+            <span class="t">how well a source resists manipulation</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.cftc.gov/csl/26-27/download" target="_blank" rel="noopener">CFTC Letter 26-27</a>
+            <span class="t">limits that make manipulation irrational</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.404media.co/unauthorized-edit-to-ukraines-frontline-maps-point-to-polymarkets-war-betting/" target="_blank" rel="noopener">404 Media, 2025</a>
+            <span class="t">the edited map</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1086/259394" target="_blank" rel="noopener">Becker, 1968</a>
+            <span class="t">the cost of a crime</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.3390/e25010060" target="_blank" rel="noopener">Aspembitova and Bentley, 2023</a>
+            <span class="t">attack costs for on-chain oracles</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2610.29578" target="_blank" rel="noopener">Mahrous and Di Pietro, 2026</a>
+            <span class="t">800,000 markets sorted by source</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1162/jeea.2007.5.2-3.554" target="_blank" rel="noopener">Ottaviani and Sørensen, 2007</a>
+            <span class="t">traders who can change the outcome</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1407.7015" target="_blank" rel="noopener">Chakraborty and Das, 2016</a>
+            <span class="t">the same, with a market maker</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2503.03312" target="_blank" rel="noopener">Rasooly and Rozzi, 2025</a>
+            <span class="t">pushing the price of 817 markets</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.alignmentforum.org/posts/5bd75cc58225bf0670375432/futarchy-fix" target="_blank" rel="noopener">Demski, Futarchy Fix</a>
+            <span class="t">three versions, two solved</span>
+          </li>
+          <li>
+            <a class="a" href="https://scholars.duke.edu/publication/766152" target="_blank" rel="noopener">Shi, Conitzer and Guo, 2009</a>
+            <span class="t">markets that reward causing the event</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/resolution-independence.html">06 The referee holds a position</a>
+            <span class="t">the same limit when the source is a vote</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/reflexivity.html">03 The price moves the thing it prices</a>
+            <span class="t">causation through belief</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/resolution-independence.html">
+          <span class="dir">Previous</span>06 The referee holds a position
+        </a>
+        <a class="next" href="/problems/decision-selection-bias.html">
+          <span class="dir">Next</span>08 Decision markets can answer the wrong question
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

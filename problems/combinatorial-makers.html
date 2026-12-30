@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The ifs in science have no price · Open Problems</title>
+    <meta name="description" content="Science needs probabilities on combinations, not isolated claims. The market maker's loss is known in advance. The computing is what breaks, once enough claims depend on each other." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/combinatorial-makers.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="The ifs in science have no price" />
+    <meta property="og:description" content="A price on how hypotheses depend on each other would show which experiment removes the most uncertainty. Computing it is the hard part." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/combinatorial-makers.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>10
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 10 · Combinatorial market makers · 6&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">The ifs in science have no price.</h1>
+        <p class="standfirst">
+          Science rarely stops at whether X works. It needs "X works given Y and
+          Z". Every condition doubles the outcomes to price, and once enough
+          claims depend on each other the computing breaks. One project priced
+          them anyway, until its funding ended in 2015.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Complexity theory</span>
+          <span class="tag">Mechanism design</span>
+          <span class="tag">Built once, then lost</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          Most prediction markets handle one question at a time. Will this drug
+          pass trials, yes or no.
+        </p>
+        <p>
+          Real questions come in combinations. Does this drug work given the
+          patient has this gene and is already taking that other drug? Now you
+          need a price on every combination of conditions, and each yes-or-no
+          condition you add doubles the count. Twenty give you a million
+          combinations. Fifty give you about a quadrillion. A hundred give you
+          more than anyone could ever store.
+        </p>
+        <p>
+          The money side is fine. The market maker here is a program that offers
+          the prices and covers the losses. If every claim starts at 50/50, it
+          can lose no more on twenty linked claims than on twenty separate ones.
+          Robin Hanson showed that in 2003. The computing is the problem.
+        </p>
+        <p>
+          For science, linked markets have been built once at scale. A George
+          Mason University team that included Robin Hanson ran SciCast, which
+          linked hundreds of science and technology questions. US intelligence
+          research money paid for it. That funding ended in 2015 and the market
+          stopped. I have not found a successor for science. The closest is
+          Bayes Market, which links 441 questions about AI progress with play
+          money.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          An automated market maker such as LMSR sets its prices by adding up
+          one term for every possible outcome. Link the questions and the list
+          of outcomes grows exponentially, so the storage and the sum blow up
+          together. The worst-case loss stays calm. It is <code>b·ln(n)</code>
+          when every outcome starts at the same price, where <code>b</code> is
+          the liquidity you chose and <code>n</code> is the number of outcomes.
+          The logarithm turns all that doubling back into simple adding.
+        </p>
+        <p>
+          Pricing LMSR over combinations is #P-hard in general, which means at
+          least as hard as counting every solution to a logic puzzle. But fast,
+          exact methods exist when the web of dependencies is close to a tree.
+          The measure of that is called treewidth, and it is high treewidth that
+          makes the work explode. So a lot hangs on how tangled a real field of
+          science is. I have not found that measured for any field's own
+          hypotheses.
+        </p>
+        <p>
+          Why joint prices and not just many separate ones? Because the question
+          a funder asks is which experiment to run next, and the answer needs
+          the links. How much an experiment <code>E</code> is expected to teach
+          you about a claim <code>T</code> is their mutual information, and you
+          cannot compute it from the price of <code>E</code> and the price of
+          <code>T</code>. You need the price of both together. A market that
+          only quotes single claims cannot rank experiments.
+        </p>
+        <p>
+          The payoff is what makes it worth attacking. A priced map of how
+          hypotheses depend on each other tells a researcher which experiment
+          removes the most uncertainty per dollar. That would be a nervous
+          system for science. The closest thing that ever existed shut down more
+          than a decade ago.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          LMSR's cost function is <code>C(q) = b·ln Σ exp(q_i/b)</code>, a sum
+          over every outcome, where <code>q_i</code> is the number of shares
+          sold on outcome <code>i</code> and <code>b</code> is the liquidity.
+          Chen, Fortnow, Lambert, Pennock and Wortman Vaughan showed in 2008
+          that computing it for combinatorial securities is #P-hard, even for
+          bets on pairs of events. Approximating it is hard as well. With bets
+          on pairs the sum is the partition function of an Ising model with
+          links of both signs, and Jerrum and Sinclair showed in 1993 that this
+          has no efficient approximation scheme unless RP = NP. Xia and Pennock
+          found one in 2011 for a narrower class of bets. Later work found ways
+          through, and each gives something up.
+        </p>
+        <p>
+          The first gives up dense links. Represent the joint prices as a
+          Bayesian network and update it with a junction tree. For
+          <code>n</code> yes-or-no claims and treewidth <code>w</code> the work
+          per trade is on the order of <code>n·2^w</code>. At <code>w =
+          20</code> that is a million steps per claim, which is fine. At <code>w
+          = 50</code> it is not. Pennock and Xia worked out which bets keep the
+          network's shape. Sun, Hanson, Laskey and Twardy built it, and showed
+          the same tree has to track every trader's holdings, or nobody knows
+          what a trader can afford. SciCast ran on this.
+        </p>
+        <p>
+          The second gives up coherence. Keep the loss bound, price in a simpler
+          set of constraints, and accept that some prices may contradict each
+          other. Abernethy, Chen and Wortman Vaughan showed the loss bound
+          survives. Dudík, Lahaie and Pennock built it in 2012 and ran it on the
+          US elections, removing the contradictions it could find as it went. In
+          2016 Kroer and co-authors removed the rest with an integer-programming
+          solver, on a basketball bracket with <code>2^63</code> outcomes. That
+          gives up a guaranteed running time.
+        </p>
+        <p>
+          The third gives up exact quotes. Sampling estimates prices from random
+          draws, and Yahoo's Predictalot worked this way. It quoted from one set
+          of draws and charged from another, so some trades went through at
+          prices well away from the quote. How much a patient trader could take
+          from that noise is still open.
+        </p>
+        <p>
+          So the structure question decides which road is usable, and the
+          evidence points both ways. Networks that experts build by hand stay
+          narrow. The published treewidths of the standard medical and
+          engineering ones run from 4 to 13. When I ran the numbers on a
+          repository of about 200 networks taken from applied papers, 96% had
+          treewidth 8 or less, though the typical one has only eleven variables.
+          Graphs that grow without a designer are different. A 2019 survey of
+          real-world graph data found treewidth generally large, driven by a few
+          hubs.
+        </p>
+        <p>
+          That makes treewidth a fact about the model someone chose to draw, not
+          about the field. Bayes Market can price its 441 linked questions
+          exactly, because every linked question has a single parent, so its
+          treewidth is 1, and its engine refuses any trade that would push the
+          width past a budget. The quantity I have not found measured is what
+          such a budget throws away. Let people who work in a field link its
+          claims freely. Then count the share of their links and bets that a
+          width of <code>w</code> rejects.
+        </p>
+        <p>
+          Combinations are already in production elsewhere. Kalshi listed 7.6
+          million unique multi-event tickers in one week of 2026, though only
+          about a third showed volume or open interest when the data was
+          collected (arXiv 2609.17610). Two 2026 papers design market makers for
+          such parlays (arXiv 2603.22596, 2607.18299). One of them claims the
+          dense case when links only join pairs, with a bound on expected loss,
+          tested on sports. What is missing is a real scientific field, with
+          links drawn from its own hypotheses, links among three or more claims,
+          and a bound on the worst case.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Read Chen and co-authors (2008) for where pricing becomes hard, Sun
+            and co-authors for how SciCast priced, and Kroer and co-authors for
+            how to price without a tree.
+          </li>
+          <li>
+            Take one real research area and let people who work in it write down
+            the dependency graph over its live hypotheses, without telling them
+            to keep it simple. Estimate the treewidth, and report what share of
+            their links a budget of 5, 10 and 20 would reject.
+          </li>
+          <li>
+            Build the maker for that one field: exact pricing on the part that
+            fits the budget, a relaxed maker on the rest, and the pricing error
+            between the two measured where both can run.
+          </li>
+          <li>
+            Read what the SciCast team published before you rebuild it. Their
+            2018 paper is the closest thing to a manual.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          Ten to twenty claims is a warm-up: a laptop can hold every
+          combination. The bar is one real field with a hundred or more linked
+          claims drawn by the people in it, the share of their links a width
+          budget rejects, a stated loss bound, a pricing error measured on the
+          parts small enough to price exactly, and code someone else can run.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://doi.org/10.1023/A:1022058209073" target="_blank" rel="noopener">Hanson, 2003</a>
+            <span class="t">combinations at no extra loss</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/0802.1362" target="_blank" rel="noopener">Chen and others, 2008</a>
+            <span class="t">where pricing becomes hard</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1137/0222066" target="_blank" rel="noopener">Jerrum and Sinclair, 1993</a>
+            <span class="t">why approximating is hard too</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.ijcai.org/Abstract/11/083" target="_blank" rel="noopener">Xia and Pennock, 2011</a>
+            <span class="t">an approximation for a narrower class</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1202.3756" target="_blank" rel="noopener">Pennock and Xia, 2011</a>
+            <span class="t">which bets keep a network's shape</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1210.4900" target="_blank" rel="noopener">Sun, Hanson, Laskey and Twardy, 2012</a>
+            <span class="t">prices and holdings on one tree</span>
+          </li>
+          <li>
+            <a class="a" href="https://jair.org/index.php/jair/article/view/11249" target="_blank" rel="noopener">Laskey and others, 2018</a>
+            <span class="t">how SciCast and its predecessor priced</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1011.1941" target="_blank" rel="noopener">Abernethy, Chen and Wortman Vaughan, 2011</a>
+            <span class="t">keeping the loss bound in a simpler set</span>
+          </li>
+          <li>
+            <a class="a" href="https://dl.acm.org/doi/10.1145/2229012.2229047" target="_blank" rel="noopener">Dudík, Lahaie and Pennock, 2012</a>
+            <span class="t">pricing only what is asked</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1606.02825" target="_blank" rel="noopener">Kroer and others, 2016</a>
+            <span class="t">removing the leftover contradictions</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1207.4109" target="_blank" rel="noopener">Gogate and Dechter, 2004</a>
+            <span class="t">treewidths of expert-built networks</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2409.19158" target="_blank" rel="noopener">Leonelli, 2024</a>
+            <span class="t">200 networks from applied papers</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1901.06862" target="_blank" rel="noopener">Maniu, Senellart and Jog, 2019</a>
+            <span class="t">treewidth of real-world graphs</span>
+          </li>
+          <li>
+            <a class="a" href="https://github.com/futarchy-fi/bayes-market" target="_blank" rel="noopener">Bayes Market</a>
+            <span class="t">441 linked questions, public code</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2609.17610" target="_blank" rel="noopener">Kalshi combinations, 2026</a>
+            <span class="t">7.6 million tickers in a week</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/who-pays.html">02 Almost nobody buys the answer</a>
+            <span class="t">researchers as the buyer this would serve</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/subsidies.html">01 Quiet markets are on life support</a>
+            <span class="t">the loss bound is the subsidy</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/meta-markets.html">
+          <span class="dir">Previous</span>09 A market on how wrong the market is
+        </a>
+        <a class="next" href="/problems/">
+          <span class="dir">Back to</span>All ten problems
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

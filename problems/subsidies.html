@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiet markets are on life support · Open Problems</title>
+    <meta name="description" content="The biggest prediction markets earn real fees and still pay people to keep orders open. Where should the money go when you only have a little of it?" />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/subsidies.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Quiet markets are on life support" />
+    <meta property="og:description" content="Prediction markets still pay people to show up. Where should the money go when you only have a little of it?" />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/subsidies.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>01
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 01 · Subsidy allocation · 7&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">Quiet markets are on life support.</h1>
+        <p class="standfirst">
+          Even the biggest prediction markets, which now earn real fees, still
+          pay people to keep orders open. A quiet market has only a little money
+          to stay alive on. Where should that money go?
+        </p>
+        <div class="tagrow">
+          <span class="tag">Mechanism design</span>
+          <span class="tag">Empirical</span>
+          <span class="tag">Manifold-scale budget</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          A bet needs someone on the other side. On a small market nobody is
+          there, so the price sits still and tells you nothing. Platforms fix
+          this by paying people to show up. Kalshi and Polymarket pay traders to
+          leave standing offers to buy and sell. That money is a subsidy.
+          Polymarket charged no trading fee until 2026, so the money came from
+          its investors. It now hands part of its fees back to the traders who
+          make those offers, and it set aside more than $5 million for April
+          2026 on sports markets alone.
+        </p>
+        <p>
+          The usual question is how to get rid of the subsidy. The smaller one
+          is how to spend it well. Say you have ten thousand dollars and want
+          the best possible price on one question. Does the money go to the
+          people making those offers? To a bigger prize for being right, the way
+          the forecasting site Metaculus does it? Or to a careful person who
+          writes the rule for who won, so that nobody can argue with it?
+        </p>
+        <p>
+          Platforms guess. I have not found anyone who has compared the three.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          The standard answer is liquidity. You pay market makers to quote tight
+          spreads, they carry the risk of being stuck with the wrong side,
+          traders get filled, and the price moves when someone knows something.
+          An automated market maker called LMSR makes the cost explicit. Its
+          worst possible loss is fixed before the market opens, so the subsidy
+          is a number you choose.
+        </p>
+        <p>
+          At small budgets, liquidity may not be what is missing. If the rule is
+          vague, the spread stays wide for a reason no maker reward touches.
+          Traders are no longer pricing the event. They are pricing the chance
+          that someone reads the rule differently. That is spec risk. My guess
+          is that below some budget, a dollar spent on the rule buys a better
+          price than a dollar spent on liquidity. That budget should be
+          measurable.
+        </p>
+        <p>
+          There are first numbers on rules. In a 2026 study of 800,000
+          Polymarket markets, each extra school grade of reading difficulty in
+          the rule went with 23% higher odds of a dispute, and a market with no
+          clear source had about five times the dispute odds of one settled by a
+          data feed. Only 0.31% of markets were disputed, but they held 5.8% of
+          the volume. These are associations, and the authors say an experiment
+          is what is missing.
+        </p>
+        <p>
+          So this is an allocation problem. Split a budget across maker rewards,
+          prizes for traders, rule writing, and the number of markets you open,
+          and get the most information for it. Tetlock and Hahn framed the
+          one-market version in 2007: a decision maker pays for liquidity in
+          order to learn. The nearest experiment I know of is by Luckner and
+          Weinhardt, who paid traders in three different ways on the same 20
+          World Cup matches. A prize for rank gave the most accurate prices. The
+          field evidence on liquidity is all correlation, and the studies
+          disagree. Tetlock found in 2008 that more liquid markets on
+          TradeSports were no more accurate, and sometimes less. A 2026 study
+          found the thinnest quarter of Polymarket markets about three times
+          worse calibrated than the thickest. Neither varied the subsidy. I have
+          not found maker rewards tested against rule writing.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          State it exactly. A sponsor has a budget and a set of questions. On
+          each question it chooses a liquidity level <code>b</code>, a prize for
+          traders <code>z</code>, and an amount <code>r</code> spent on writing
+          the rule. Let <code>G(b, z, r)</code> be the expected gain in log
+          score from the opening price to the closing one, with the opening
+          price set at the base rate. The task is to pick the split that makes
+          the sum of <code>G</code> over the questions as large as possible
+          without spending more than the budget. Everything hard is inside
+          <code>G</code>. Call it the production function for information. I
+          have not found it measured for any real kind of event.
+        </p>
+        <p>
+          Theory covers one slice of it. LMSR bounds the maker's loss at
+          <code>b·ln(n)</code> for liquidity <code>b</code> over <code>n</code>
+          outcomes, as long as all outcomes start at the same price. Dudík,
+          Lahaie, Rogers and Wortman Vaughan take a crowd whose beliefs are
+          fixed and split the price error into parts: a large <code>b</code>
+          leaves the price biased, a small <code>b</code> makes it slow to
+          settle. So for a fixed crowd, <code>b</code> buys speed and costs
+          bias. What it does to how hard traders look is a different question,
+          and that is the one a sponsor is paying for.
+        </p>
+        <p>
+          The obvious objective has a trap in it. Information per dollar sounds
+          right. But in LMSR the maker's realised loss is exactly <code>b</code>
+          times the gain in log score of the outcome that happened, so the ratio
+          is <code>1/b</code> in every market. The thinnest market always wins,
+          however little anyone learned from it. The objective has to be total
+          information for a fixed amount at risk. The identity has a useful side
+          too. On an LMSR market, <code>G</code> is already in the maker's
+          accounts: average loss divided by <code>b</code>. What the accounts
+          cannot say is how <code>G</code> would change at another
+          <code>b</code>, or with the money spent another way.
+        </p>
+        <p>
+          The same identity says something about the shape of <code>G</code>.
+          The maker's loss is the traders' profit. A trader who must spend
+          <code>c</code> to find something out will do it only if their share of
+          <code>b·G</code> covers <code>c</code>. So below some <code>b</code>
+          the market pays nobody to look. <code>G</code> should start flat,
+          rise, and flatten again once the cheap information is in. Whether a
+          small budget belongs on many questions or on a few depends on where
+          that first bend sits. For one paid forecaster the best payment rule is
+          known, from Neyman, Noarov and Weinberg. For a market it is not.
+        </p>
+        <p>
+          The rule enters as a ceiling. Suppose traders see a chance
+          <code>m</code> that the market settles on a reading other than the one
+          the sponsor meant. The price then answers a mix of two questions, and
+          it can sit up to <code>m</code> away from the answer the sponsor
+          wanted, however deep the book is. Liquidity cannot buy that back. Rule
+          writing lowers <code>m</code>. So the claim to test is that at small
+          budgets the last dollar removes more error through <code>m</code> than
+          through <code>b</code>.
+        </p>
+        <p>
+          None of this algebra carries over to an order book, which is what
+          Kalshi and Polymarket run. A reward there pays for offers being
+          present, not for the price moving towards the truth, so its cost is
+          not tied to what anyone learned. On an order book the curve has to be
+          measured.
+        </p>
+        <p>
+          Last comes the exit. Is there a level of activity above which the
+          subsidy can be withdrawn and the price stays as good? Othman and
+          co-authors designed a maker whose liquidity grows with volume and
+          whose worst loss can be made as small as you like, which is the
+          mechanism half of an answer. The empirical half is open. If such a
+          level exists, the subsidy is a startup cost. If it does not, it is the
+          running cost of public infrastructure, and "self-sustaining" is the
+          wrong target.
+        </p>
+        <p>
+          The experimental design already exists. Rasooly and Rozzi placed
+          random trades in 817 Manifold markets to see how long a push to the
+          price lasts. Subsidies can be assigned at random in the same way, and
+          Manifold lets anyone open a market. It runs on play money, so it can
+          show you the shape of the curve but not the dollar scale. One warning:
+          traders go where the money is, so a draw made market by market also
+          measures attention moving between markets. Randomise whole groups of
+          related markets if you can.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Write the objective down before running anything: the gain in score
+            over a fixed benchmark such as the base rate, summed over events,
+            for a fixed amount at risk. Do not score against the opening price
+            alone, or a badly set opening price will look like information.
+          </li>
+          <li>
+            Pick one kind of event that repeats, with a rule people could argue
+            about, such as whether a company announces something by Friday. A
+            football score needs no careful rule, so it cannot show you what one
+            is worth.
+          </li>
+          <li>
+            Assign the schemes at random. Half the events get the whole budget
+            as maker subsidy. The other half get a carefully written rule and a
+            smaller subsidy. Do not run both on the same event, because traders
+            will copy the price across. Then compare how much each half beats
+            its own base rate on the log score. A stricter rule changes how
+            often the answer is yes, so raw scores would mislead.
+          </li>
+          <li>
+            Read three papers before you design it: Dudík and co-authors for the
+            theory, Tetlock for why more liquidity did not mean more accuracy on
+            TradeSports, and Blohm and co-authors, who tried three levels of
+            liquidity on a market for ideas and found no direct effect on how
+            well people traded. You will want more events than Blohm had.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          A curve. Dollars at risk on one axis, gain in score on the other, for
+          two or more ways of spending, on one kind of real event, with error
+          bars. The first thing to read off it is whether it starts flat. That
+          takes several budget sizes and a few hundred events, and even then
+          only large gaps will show.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://doi.org/10.5750/jpm.v1i1.417" target="_blank" rel="noopener">Hanson, 2007</a>
+            <span class="t">the market maker whose loss you choose</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.2139/ssrn.891741" target="_blank" rel="noopener">Tetlock and Hahn, 2007</a>
+            <span class="t">paying for liquidity in order to learn</span>
+          </li>
+          <li>
+            <a class="a" href="https://ideas.repec.org/a/buc/jpredm/v1y2007i2p147-156.html" target="_blank" rel="noopener">Luckner and Weinhardt, 2007</a>
+            <span class="t">three ways to pay traders, same matches</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1702.07810" target="_blank" rel="noopener">Dudík and others, 2017</a>
+            <span class="t">how liquidity trades bias for speed</span>
+          </li>
+          <li>
+            <a class="a" href="https://business.columbia.edu/faculty/research/liquidity-and-prediction-market-efficiency" target="_blank" rel="noopener">Tetlock, 2008</a>
+            <span class="t">liquidity that did not buy accuracy</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2612.15568" target="_blank" rel="noopener">Kampakis, Sun and Firoozye, 2026</a>
+            <span class="t">thin Polymarket markets, worse calibrated</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2610.29578" target="_blank" rel="noopener">Mahrous and Di Pietro, 2026</a>
+            <span class="t">rule wording and disputes, 800,000 markets</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2002.10669" target="_blank" rel="noopener">Neyman, Noarov and Weinberg, 2020</a>
+            <span class="t">the best way to pay one forecaster</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1145/2509413.2509414" target="_blank" rel="noopener">Othman and others, 2013</a>
+            <span class="t">a maker whose liquidity grows with volume</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1204.3457" target="_blank" rel="noopener">Blohm and others, 2012</a>
+            <span class="t">three levels of liquidity, one small test</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2503.03312" target="_blank" rel="noopener">Rasooly and Rozzi, 2025</a>
+            <span class="t">817 Manifold markets, random trades</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/who-pays.html">02 Almost nobody buys the answer</a>
+            <span class="t">the reason the subsidy exists</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/resolution-independence.html">06 The referee holds a position</a>
+            <span class="t">what a clear rule still does not fix</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <span></span>
+        <a class="next" href="/problems/who-pays.html">
+          <span class="dir">Next</span>02 Almost nobody buys the answer
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

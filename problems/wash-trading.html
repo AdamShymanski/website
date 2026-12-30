@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Some of the volume is decoration · Open Problems</title>
+    <meta name="description" content="A Columbia study flags about a quarter of the shares traded on Polymarket up to October 2025 as likely wash trading. Every volume headline sits on top of that." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/wash-trading.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Some of the volume is decoration" />
+    <meta property="og:description" content="About a quarter of the shares traded on Polymarket up to October 2025 look like wash trading. I have not found a clean number." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/wash-trading.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>05
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 05 · Volume integrity · 6&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">Some of the volume is decoration.</h1>
+        <p class="standfirst">
+          A Columbia study estimates that about a quarter of all shares traded
+          on Polymarket up to October 2025 look like wash trading. Across the
+          whole platform, the weekly share hit nearly 60% in December 2024, fell
+          below 5% by May 2025, and was back near 20% in October.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Data</span>
+          <span class="tag">Unglamorous</span>
+          <span class="tag">Becomes the reference</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          Volume, the amount traded, is the number everyone quotes. It is also
+          the easiest number to fake. Trade with yourself across two accounts
+          and you have produced volume without producing an opinion. That is
+          wash trading.
+        </p>
+        <p>
+          One possible motive is a reward that has not arrived. Crypto platforms
+          often pay early users in tokens, coins of their own that can be sold.
+          A Polymarket executive said in October 2025 that a token would come,
+          and none has launched. A long trading history might be worth something
+          one day. The authors of a Columbia study call that possible and do not
+          claim to know. There is a precedent. On marketplaces for digital
+          collectibles that paid traders in tokens, a 2023 study found that the
+          wash trades that paid were the ones made to collect the reward.
+        </p>
+        <p>
+          The scale is easier to see than the motive. The Columbia authors flag
+          about a quarter of all shares traded up to October 2025. Within single
+          categories the worst weeks were far higher: 90% in sports and 95% in
+          elections.
+        </p>
+        <p>
+          This matters beyond honesty. Claims that these markets are liquid,
+          popular or growing all lean on volume. Without a clean number, the
+          industry cannot say how big it is.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          On a blockchain, wash trading leaves tracks: money moving in circles,
+          matched sizes, pairs of wallets that keep filling each other. The
+          question is where to draw the line, and the published lines are far
+          apart. All of these are for Polymarket. About 25% of shares by the
+          Columbia method, which looks for groups of wallets that mostly trade
+          with each other. 14% of shares when a later paper ran that method on
+          its own set of markets. About 4% of dollars under a filter for wallets
+          that trade with very few others. About 1% in the median market under a
+          rule that counts only self-matches and immediate back-and-forth pairs.
+          Almost none under a rule that looks for closed loops of up to five
+          trades. They cover different periods and markets, so they are not one
+          dial. But they are five answers to one question.
+        </p>
+        <p>
+          Part of the spread is units. The Columbia headline is in shares, so a
+          one-cent share weighs as much as a ninety-cent one. And volume itself
+          was miscounted for a while. In December 2025 a Paradigm note showed
+          that public dashboards, though not Polymarket's own site, were adding
+          up both sides of every trade.
+        </p>
+        <p>
+          The consequence for research is worse than the consequence for
+          marketing. Many studies weight or filter by volume. The contamination
+          is uneven, 45% in sports and 3% in crypto by the Columbia count, so a
+          result weighted by raw volume may partly measure the fakers.
+        </p>
+        <p>
+          There is no shared benchmark of confirmed wash trades. The public
+          datasets I found that carry a flag got it from a detector, so testing
+          on them only tells you whether two detectors agree. Other markets have
+          such a benchmark. Aloosh and Li used leaked records from the Mt. Gox
+          exchange, where the owner of each account was known, and scored the
+          indirect detectors against them. Falk, Tsoukalas and Zhang built a
+          direct estimate for NFTs and did the same. Building one here is dull
+          work that everyone after you would use.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          State it exactly. A trade is a wash when one party controls both
+          sides, so that nobody's risk changes. The CFTC's own glossary says
+          nearly that: trading that gives the appearance of purchases and sales
+          without taking market risk or changing the trader's position. The
+          number wanted is the wash share, washed volume over total volume, in
+          dollars, with each trade counted once. The trouble is that control is
+          not on the chain. Wallets are. Every detector swaps "same owner" for
+          something it can see, and each swap fails in its own direction.
+        </p>
+        <p>
+          The graph version: nodes are wallets, edges are fills. The target is a
+          group of wallets with large gross volume, almost no net position, and
+          few trades with anyone outside the group. The last condition does the
+          work. Without it you flag every honest market maker, who also trades a
+          lot and ends the day flat. Victor and Weintraud set this up in 2021
+          for two decentralised exchanges, looking for sets of trades that left
+          every member's position unchanged. Prediction markets add a second way
+          to be flat. A Yes share and a No share together are worth exactly one
+          dollar, so a wallet holding both carries no risk. Net position has to
+          be counted after pairing Yes against No. The hard cases are rings
+          patient enough to trade with outsiders now and then.
+        </p>
+        <p>
+          The gap is ground truth. Detectors are checked against other rules of
+          thumb and not against confirmed cases, so I have not found an error
+          rate for any of them. Partial labels exist and I have not seen them
+          put together. A self-match, where one wallet is both sides, is
+          certain. Two wallets funded from one private wallet are close to
+          certain, though a shared exchange address proves nothing. Known market
+          makers are confirmed negatives. And you can plant your own: add
+          invented rings to the real graph and count how many the detector
+          finds. The first two give a miss rate on real cases, the third a false
+          alarm rate, the fourth a miss rate by ring design. Two detectors that
+          fail for unrelated reasons also give an estimate of the total, from
+          the overlap between what each one catches. If they miss the same hard
+          rings, it is only a floor.
+        </p>
+        <p>
+          Incentives offer another way in. When a reward ends, wash trading
+          should collapse, while real trading should fall much less. The
+          Columbia team has since shown this on Lighter, a perpetual futures
+          exchange, where flagged volume dropped to near zero right after the
+          token airdrop in December 2025. Polymarket has no such date yet. The
+          nearest thing is its 2026 fee rollout. But the fee is charged to the
+          taker only, and it scales with price times one minus price. A wash
+          trade at one cent or at ninety-nine costs almost nothing, which is
+          also where volume counted in shares is cheapest to fake.
+        </p>
+        <p>
+          A date like that labels periods, not trades. If all the faking were
+          for the reward and all of it stopped, whatever still got flagged would
+          be a false alarm. Neither is certain, so the date bounds the error
+          without measuring it.
+        </p>
+        <p>
+          The target worth aiming at is an estimate per category and per venue,
+          with an error bar, published as a dataset. Then take one existing
+          accuracy result, drop the flagged trades, and show it before and
+          after. Some papers now filter suspected wash trades first, and one, by
+          Akey and co-authors, re-runs its results on who wins and loses with
+          the likely wash wallets removed. I have not found one that shows an
+          accuracy result both ways. That second step is what turns plumbing
+          into research.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Start from a public archive of Polymarket trades, since the full
+            history is over a billion rows. Fix the unit first: dollars, each
+            trade counted once. Take one category and build the wallet graph.
+          </li>
+          <li>
+            Look for groups that trade mostly with each other and end up flat,
+            after pairing Yes against No. Start with pairs, then triangles, then
+            larger rings.
+          </li>
+          <li>
+            Score the detector before you trust it. Plant rings and count the
+            misses. Check that self-matches are caught and that known market
+            makers are not.
+          </li>
+          <li>
+            Use the dates when fees or rewards changed as your natural
+            experiment. The drop at each date is the best check available,
+            though a fee scares off some real trades too.
+          </li>
+          <li>
+            Publish the dataset before the conclusions. It will outlive them.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          Contamination estimates per category, in shares and in dollars, with
+          the detector's miss rate and false alarm rate stated, plus one
+          existing accuracy result re-run on cleaned data. If the result
+          survives, the field gets more confident. If it does not, that is more
+          important.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5714122" target="_blank" rel="noopener">Sirolly and others, 2025</a>
+            <span class="t">the Columbia study, revised 2026</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2610.36639" target="_blank" rel="noopener">Fan, Sun and Zhao, 2026</a>
+            <span class="t">the same method, 14%</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2609.12878" target="_blank" rel="noopener">Cardozo and Rivero-Wildemauwe, 2026</a>
+            <span class="t">a counterparty filter, about 4% of dollars</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2604.24366" target="_blank" rel="noopener">Dubach, 2026</a>
+            <span class="t">self-matches and quick flips, about 1%</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2606.04217" target="_blank" rel="noopener">Qin and Yang, 2026</a>
+            <span class="t">a loop detector that finds almost none</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.paradigm.xyz/2025/12/polymarket-volume-is-being-double-counted" target="_blank" rel="noopener">Paradigm, 2025</a>
+            <span class="t">volume counted twice</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2102.07001" target="_blank" rel="noopener">Victor and Weintraud, 2021</a>
+            <span class="t">wash trades as closed sets on the graph</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2108.10984" target="_blank" rel="noopener">Cong and others, 2023</a>
+            <span class="t">the statistical route, on crypto exchanges</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1287/mnsc.2021.01448" target="_blank" rel="noopener">Aloosh and Li, 2024</a>
+            <span class="t">detectors scored against leaked records</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2311.18717" target="_blank" rel="noopener">Falk, Tsoukalas and Zhang, 2023</a>
+            <span class="t">detectors scored against a direct estimate</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2212.01225" target="_blank" rel="noopener">La Morgia and others, 2023</a>
+            <span class="t">wash trading for token rewards</span>
+          </li>
+          <li>
+            <a class="a" href="https://huggingface.co/datasets/vgregoire/polymarket-users" target="_blank" rel="noopener">Akey and others, 2026</a>
+            <span class="t">a public wallet file with a wash flag</span>
+          </li>
+          <li>
+            <a class="a" href="https://docs.polymarket.com/trading/fees" target="_blank" rel="noopener">Polymarket fees</a>
+            <span class="t">the fee formula</span>
+          </li>
+          <li>
+            <a class="a" href="https://huggingface.co/datasets/TimeSeventeen/Polymarket-v1" target="_blank" rel="noopener">Polymarket-v1</a>
+            <span class="t">a public archive of trades</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/shadow-coordination.html">04 Thousands of traders, one opinion</a>
+            <span class="t">the other reason volume misleads</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/shadow-coordination.html">
+          <span class="dir">Previous</span>04 Thousands of traders, one opinion
+        </a>
+        <a class="next" href="/problems/resolution-independence.html">
+          <span class="dir">Next</span>06 The referee holds a position
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

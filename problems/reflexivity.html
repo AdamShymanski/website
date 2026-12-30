@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The price moves the thing it prices · Open Problems</title>
+    <meta name="description" content="A market says the bank fails. Depositors withdraw. The bank fails. The forecast was correct and it was also the cause, and a good track record cannot tell those apart." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/reflexivity.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="The price moves the thing it prices" />
+    <meta property="og:description" content="A market says the bank fails. Depositors withdraw. The bank fails. The forecast was correct and it was also the cause." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/reflexivity.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>03
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 03 · Reflexivity · 6&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">The price moves the thing it prices.</h1>
+        <p class="standfirst">
+          A market says the bank fails with 90% probability. Depositors see it
+          and withdraw. The bank fails. The forecast was correct, and it was
+          also the cause.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Theory</span>
+          <span class="tag">Empirical</span>
+          <span class="tag">Hard identification</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          Prediction markets get treated as thermometers. They can behave more
+          like thermostats. A thermometer reads the temperature. A thermostat
+          reads it and then changes it.
+        </p>
+        <p>
+          Once a probability is public, people act on it. Donors drop a
+          candidate at 5%. Depositors pull money out of a bank the market says
+          is failing. Journalists write the story the price implies, and the
+          story moves the price again. The forecast becomes part of the
+          machinery that produces the outcome.
+        </p>
+        <p>
+          Sometimes it steadies things, the way a thermostat does. A market
+          warns of a shortage, someone orders more stock, and the shortage never
+          comes. The forecast looks wrong because it worked. Sometimes it feeds
+          a collapse, and the forecast looks perfect because it pushed. I have
+          not found a way to tell, in advance, which kind a given market is.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          The mechanism is a loop. Price feeds belief, belief feeds action,
+          action feeds the outcome, and traders who see this coming put it back
+          into the price. The usual case for prediction markets treats the
+          outcome as independent of the price. Economics has studied the link
+          since the 1950s, and finance calls it the feedback effect. In
+          prediction markets it can be there, and sometimes it is strong.
+        </p>
+        <p>
+          Direction and strength both matter. If people act against the
+          forecast, there is only one price at which the market can rest, though
+          a strong reaction can keep overshooting it. If they act with it, but
+          weakly, news gets amplified and the price still settles. If they act
+          with it strongly, there can be several resting prices, each one
+          confirmed by the reaction it causes. At 10% nobody runs and the bank
+          is probably fine. At 90% everybody runs and it probably is not. Both
+          prices come out right.
+        </p>
+        <p>
+          That breaks the standard defence of the whole field. Accuracy is
+          offered as proof of value, and accuracy is exactly what a
+          self-fulfilling market would show. Once the price rests where the
+          reaction confirms it, the track record is flawless, however much of
+          the outcome the market caused.
+        </p>
+        <p>
+          Parts of the loop have been measured. There are estimates for bank
+          deposits and for takeovers, though the takeover method is disputed. A
+          2026 study found that news stories quote a Polymarket market's odds
+          about a third more often after a move of five points or more, but
+          could not rule out that the same news drove both. A 2026 survey
+          experiment from the Brennan Center presented voters with made-up
+          candidates carrying randomly assigned Kalshi odds, and higher odds
+          made people likelier to name the candidate as the winner. That is the
+          first link of the loop, from price to belief, measured cleanly. I have
+          not found an estimate of the full loop for a prediction market, or a
+          tested contract that damps it.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          Let <code>q</code> be the market price and <code>f</code> the
+          response: when the market says <code>q</code>, people react, and the
+          real probability becomes <code>f(q)</code>. The market is at rest when
+          <code>q = f(q)</code>. Grunberg and Modigliani, and Herbert Simon,
+          showed in 1954 that such a point always exists when <code>f</code> is
+          continuous, so there is always a public forecast that survives its own
+          publication. It does not have to be the only one. If the slope
+          <code>f'</code> is above 1 at a resting price strictly between 0 and
+          1, there are at least two more, one on each side. The one in the
+          middle is a tipping point. Which side the market ends on can depend on
+          early liquidity and order flow as well as on information.
+        </p>
+        <p>
+          Three results sharpen this. Angeletos and Werning showed in 2006 that
+          a public price can bring several resting prices back. Their model of
+          runs has only one when people hold nothing but private information.
+          Lieli and Nieto-Barthaburu add private news. Their traders know
+          something, and the agent who acts against the forecast reads it from
+          the price. A price now has to carry that news as well as survive the
+          reaction, and they show that no such price may exist. Where one does,
+          it can fall on good news. And a resting price is only where small
+          traders leave the price. Oesterheld and co-authors show that a
+          forecaster large enough to move the outcome is no longer paid to
+          report it honestly, and a large trader can gain by moving the price
+          and collecting on what follows.
+        </p>
+        <p>
+          The number to estimate is the slope <code>f'</code> at the price where
+          a market actually rests. A market cannot sit on a tipping point, so
+          what you will observe is a slope below 1, and it measures
+          amplification. News that would move the probability by one point moves
+          the resting price by <code>1 / (1 - f')</code>. At a slope of one half
+          the market doubles every shock. At a negative slope it damps them.
+        </p>
+        <p>
+          The clean design pushes prices at random and watches outcomes. Rasooly
+          and Rozzi's pushes kept their two arms about 7 points apart for a
+          month. At that gap, a 5% test with 80% power needs about 600 resolved
+          markets in each arm to detect a slope near 1, if the typical market
+          sits near 25% or 75%. A slope of one half takes about 2,400, and a
+          slope of 0.2 about 15,000. Markets near 50% need a third more. There
+          is also a catch, which I think is why I have not found it done. A push
+          is cheap only where nobody outside the market reads the price. Ibrahim
+          and Zaki put the cost of a five-point move that gets quoted in the
+          news at $0.7 million to $1.0 million.
+        </p>
+        <p>
+          The cheaper lever is publication. Armstrong and O'Rorke proposed it
+          for AI forecasters in 2017: hide the forecast at random some share of
+          the time, and pay only on the hidden rounds. Nobody can react to a
+          price they cannot see, so the forecast is paid on the world without
+          the loop. That is a contract whose price no longer chases its own
+          effect, and it is also the measurement, because the gap in outcomes
+          between hidden and shown rounds is the effect of publishing. It is the
+          coin of problem 08, used on publication instead of on the decision.
+          The published price keeps its bias, and I have not found the design
+          tried on a market. There are natural versions. CNN, CNBC and Dow Jones
+          each began carrying market odds on a known date between December 2025
+          and January 2026.
+        </p>
+        <p>
+          A 2026 theory paper by Gill proposes a sign that needs no experiment:
+          a band of prices the market skips, because it cannot rest there.
+        </p>
+        <p>
+          A neighbouring problem is better documented. Prediction Laundering
+          (arXiv 2602.05181) names four stages by which a messy bet gets
+          presented as authoritative truth. The paper is about what the
+          interface hides. It matters here because the more certain a number
+          looks, the more people are likely to act on it.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Pick one category where the loop could be strong and the markets are
+            many. Protocol governance votes are the most accessible, since the
+            price, the vote and the outcome are all on-chain.
+          </li>
+          <li>
+            Find price moves that carry no news. Random trades, with the
+            platform's consent, or large orders you can show were uninformed, or
+            the date a newsroom began to show a market. A correlated market is a
+            poor choice, because its result usually says something about your
+            outcome too. Without clean moves you cannot separate prediction from
+            causation, and the study is not worth running.
+          </li>
+          <li>
+            Estimate the sign and rough size of <code>f'</code> for that one
+            category, and report the multiplier <code>1 / (1 - f')</code> with
+            it. Even a crude estimate would be new.
+          </li>
+          <li>
+            On the design side, write down one contract that damps the loop and
+            check whether anyone would still trade it. A damped contract nobody
+            wants is not a solution.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          One category with an estimated slope at its resting price, an error
+          bar, and the multiplier that goes with it. A slope close to 1 means
+          the market is near a tipping point, and a platform should think twice
+          before letting it grow.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://doi.org/10.1086/257604" target="_blank" rel="noopener">Grunberg and Modigliani, 1954</a>
+            <span class="t">a public forecast that survives itself</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1086/266513" target="_blank" rel="noopener">Simon, 1954</a>
+            <span class="t">the same result for election forecasts</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1146/annurev-financial-110311-101826" target="_blank" rel="noopener">Bond, Edmans and Goldstein, 2012</a>
+            <span class="t">the feedback effect, surveyed</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1257/aer.96.5.1720" target="_blank" rel="noopener">Angeletos and Werning, 2006</a>
+            <span class="t">a public price and several resting prices</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1093/jeea/jvz019" target="_blank" rel="noopener">Lieli and Nieto-Barthaburu, 2020</a>
+            <span class="t">when no price can carry the news</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2305.17601" target="_blank" rel="noopener">Oesterheld and others, 2023</a>
+            <span class="t">forecasters who move the outcome</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/1711.05541" target="_blank" rel="noopener">Armstrong and O'Rorke, 2017</a>
+            <span class="t">hide the forecast at random</span>
+          </li>
+          <li>
+            <a class="a" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7137678" target="_blank" rel="noopener">Gill, 2026</a>
+            <span class="t">a theory of self-fulfilling prices</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2609.06005" target="_blank" rel="noopener">Ibrahim and Zaki, 2026</a>
+            <span class="t">news mentions after a sharp move</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.brennancenter.org/our-work/analysis-opinion/new-study-finds-prediction-markets-are-influencing-voters-and-voters-want" target="_blank" rel="noopener">Brennan Center, 2026</a>
+            <span class="t">random odds shown to voters</span>
+          </li>
+          <li>
+            <a class="a" href="https://econpapers.repec.org/RePEc:aea:aecrev:v:107:y:2017:i:1:p:169-216" target="_blank" rel="noopener">Egan, Hortaçsu and Matvos, 2017</a>
+            <span class="t">the loop in bank deposits</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1111/j.1540-6261.2012.01738.x" target="_blank" rel="noopener">Edmans, Goldstein and Jiang, 2012</a>
+            <span class="t">the estimate for takeovers</span>
+          </li>
+          <li>
+            <a class="a" href="https://onlinelibrary.wiley.com/doi/10.1111/jofi.12962" target="_blank" rel="noopener">Wardlaw, 2020</a>
+            <span class="t">why the takeover method is disputed</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2602.05181" target="_blank" rel="noopener">Prediction Laundering, 2026</a>
+            <span class="t">what the interface hides</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2503.03312" target="_blank" rel="noopener">Rasooly and Rozzi, 2025</a>
+            <span class="t">random pushes to 817 markets</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/shadow-coordination.html">04 Thousands of traders, one opinion</a>
+            <span class="t">what happens when everyone reacts the same way</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/manipulation-ceiling.html">07 The thermometer paid $34,000</a>
+            <span class="t">the same loop through a different channel</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/who-pays.html">
+          <span class="dir">Previous</span>02 Almost nobody buys the answer
+        </a>
+        <a class="next" href="/problems/shadow-coordination.html">
+          <span class="dir">Next</span>04 Thousands of traders, one opinion
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

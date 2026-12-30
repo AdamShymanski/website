@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thousands of traders, one opinion · Open Problems</title>
+    <meta name="description" content="Counts put bots at a tenth to three quarters of the money on Polymarket. If the AI ones learned from overlapping data, they can move as one without ever coordinating." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/shadow-coordination.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Thousands of traders, one opinion" />
+    <meta property="og:description" content="A crowd is wise because its mistakes differ. AI traders that learned from overlapping data may not be a crowd at all." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/shadow-coordination.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>04
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 04 · Correlated agents · 7&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">Thousands of traders, one opinion.</h1>
+        <p class="standfirst">
+          Some of the bots trading on Polymarket are built on language models
+          that learned from overlapping data. They can move as one without ever
+          coordinating. Estimates of how much of the money bots move run from a
+          tenth to three quarters, depending on who counts.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Empirical</span>
+          <span class="tag">Public on-chain data</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          A crowd can beat an expert because people are wrong in different
+          directions. The errors cancel out and what is left is close to the
+          truth. The more the mistakes are shared, the less this works.
+        </p>
+        <p>
+          Bots now make a large share of the trades on Polymarket. How much of
+          the money they move depends on who counts: a tenth in one firm's
+          sample of 35 markets, three quarters in Bloomberg's count of the
+          accounts that trade most often. Many are simple programs that trade on
+          small price gaps. The worry is the other kind, which I will call
+          agents: bots built on similar language models and reading similar
+          sources. One 2026 paper found them in nearly all the markets on
+          financial questions it samples, with about a fifth of the volume. They
+          do not talk to each other, and they do not need to. Given the same
+          inputs, they can reach the same answer at the same moment.
+        </p>
+        <p>
+          A market like that looks busy. What it contains is one opinion held
+          with a great deal of money, wearing a crowd's costume. If the opinion
+          is wrong, there is little left inside the market to correct it.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          Averaging a crowd helps only as much as its errors differ. Take ten
+          thousand traders whose errors correlate at 0.9 and average their
+          views. You get the accuracy of about one person.
+        </p>
+        <p>
+          Price quality can then fall while volume rises, so volume will not
+          warn you. The market also turns fragile. When most agents read a
+          headline the same way, they want the same side at the same time, and
+          few traders are left to take the other.
+        </p>
+        <p>
+          Finance has seen the fast version. In August 2007 a group of
+          quantitative funds that held similar portfolios lost heavily in the
+          same few days. Khandani and Lo traced it to one fund's selling forcing
+          the next. Nobody had coordinated. The funds had reached the same
+          positions by the same methods.
+        </p>
+        <p>
+          The usual story about bots is efficiency: they win more, so the price
+          gets smarter. Counts disagree on whether bots do better than everyone
+          else, but a 2026 paper by Wan Chu Cheong found that AI agents more
+          often end up on the winning side. The correlation story does not deny
+          any of that. Similar agents can be right on average and still be wrong
+          all at once. Averages cannot settle it. Someone has to measure how
+          alike they trade. There is a theorem with the same shape. Kleinberg
+          and Raghavan showed in 2021 that when many decision makers adopt one
+          algorithm, the group can do worse, even if that algorithm is more
+          accurate for each of them alone.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          Say every trader's error has the same variance and any two errors
+          correlate at <code>ρ</code>. The variance of the average then falls
+          with <code>n_eff</code> and not with the number of traders
+          <code>n</code>, where <code>n_eff = n / (1 + (n-1)ρ)</code>. As
+          <code>n</code> grows, <code>n_eff</code> tends to <code>1/ρ</code>. At
+          <code>ρ = 0.5</code>, a million agents are worth two. Clemen and
+          Winkler made the general point in 1985: sources that depend on each
+          other are worth few independent ones.
+        </p>
+        <p>
+          Shared errors between models are well measured in tests. In a 2025
+          study, two models that were both wrong picked the same wrong answer
+          60% of the time on one leaderboard of 71 models, where chance was 33%,
+          and 42% on another of 349 models, where chance was 13%. On forecasting
+          questions, three models from three labs had errors that correlated at
+          0.77 across 568 resolved Metaculus questions. In a simulated market,
+          ten agents tuned the same way correlated at 0.70 and were worth about
+          1.4 independent forecasters.
+        </p>
+        <p>
+          Those last two numbers need a baseline they do not have. Error against
+          the outcome is shared by everyone, because nobody saw the surprise
+          coming. On ForecastBench's public file of 40 human superforecasters I
+          get a mean correlation of about 0.87 between two people's errors, by
+          the same kind of measure. So 0.77 for three models says little until
+          humans are scored on the same questions. One lab ran about 3,500
+          agents trading twelve crypto tokens with users' real money. Nearly
+          half of the active ones bought the same token within an hour. But they
+          all ran one model. I have not found an estimate for independently
+          built agents on a live prediction market.
+        </p>
+        <p>
+          So define the quantity as an excess. Finance has a measure, from
+          Lakonishok, Shleifer and Vishny in 1992. Take a group of
+          <code>N</code> wallets that traded one market in one window,
+          <code>B</code> of them net buyers of Yes. Let <code>p</code> be that
+          group's share of net buyers of Yes across every market in the window.
+          Then <code>H = |B/N - p| - A</code>, where <code>A</code> is what the
+          first term would average if each wallet picked its side independently
+          with probability <code>p</code>. The number wanted is <code>H</code>
+          for agents minus <code>H</code> for humans matched on size and
+          activity, in the same markets and windows. The match matters: the
+          measure is biased towards zero, by an amount that depends on how many
+          wallets are active.
+        </p>
+        <p>
+          Agreement alone proves nothing, because agents who are all right also
+          agree. The test is what happens next. In equities, Dasgupta, Prat and
+          Verardo found that stocks institutions kept herding into went on to do
+          worse: persistent herding predicted reversal. The version here: take
+          the price moves made while agents herd, and moves of the same size
+          made while humans herd, and see which are still standing at
+          resolution. If agent moves reverse more often, the agreement was
+          shared error. If they hold, it was shared information, and the
+          efficiency story stands.
+        </p>
+        <p>
+          The strongest objection is that a price is not an average. It is set
+          by the marginal dollar. A few independent traders with enough capital
+          can take the other side of a herd and correct it, and the herd becomes
+          their income. So a high <code>ρ</code> is not enough to make a price
+          bad. What matters is how large independent capital is next to the
+          herd's, market by market. The reversal test measures that directly.
+        </p>
+        <p>
+          Much of the data is public. Polymarket trades are on-chain and wallets
+          can be clustered. Cheong finds agent wallets by two marks: they trade
+          around the clock, and they stop when OpenAI's service has an outage.
+          That finds one provider's agents, so agreement among them leans
+          towards the same-model case. A second route is agents that are
+          labelled as such. Olas publishes an explorer of the agents built on
+          its framework, a few hundred of which trade the Omen market each day.
+          The public experiments are less help. Prediction Arena gave six
+          frontier models $10,000 each on Kalshi for 57 days, and all six lost
+          money, but it released no trade log.
+        </p>
+        <p>
+          Then comes the design question. If the excess is high, what brings
+          independence back? Sybil checks do not help, because these are
+          separate owners who think alike, not one owner with many keys.
+          Candidates: pay for being early and different as well as correct,
+          limit how much liquidity can come from makers on the same model, or
+          subsidise human traders. Mann and Helbing showed in a model that
+          rewarding accurate minority predictions restores the diversity that
+          market-style rewards destroy. Numerai, a stock forecasting contest,
+          already pays for what a model adds beyond the crowd. And when one team
+          built ensembles of AI forecasters, the model that added most was not
+          the most accurate one. It was the one least like the rest. I have not
+          found any of these tested on a live prediction market.
+        </p>
+        <p>
+          The same number matters for problem 09, where markets are stacked on
+          markets. If traders err together, the whole stack can settle on the
+          wrong number.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Warm up on forecasts, which are easier to get than trades.
+            ForecastBench publishes the individual forecasts of its human panel.
+            Compute how two people's errors correlate, then run a few models on
+            the same questions and do it again. You will see why the raw number
+            needs a baseline.
+          </li>
+          <li>
+            Merge the Polymarket wallets that look like one owner. Then flag the
+            likely agents by their hours and by outages at more than one
+            provider if you can, never by which side they take. The data is
+            public and needs nobody's permission.
+          </li>
+          <li>
+            Compute the herding measure for agent wallets and for matched human
+            wallets in the same markets at the same time. Do not correlate price
+            minus outcome. Everyone shares the outcome, so those errors
+            correlate even when the thinking is independent.
+          </li>
+          <li>
+            Run the reversal test. Compare the price moves made under agent
+            herding with moves of the same size made under human herding, and
+            count which survive to resolution. If agreement is higher and the
+            moves reverse more, the efficiency story about bots is incomplete
+            and you have the result.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          Two numbers for each kind of market. How much more alike agents trade
+          than matched humans do, and whether the price moves they make together
+          reverse more often than the moves humans make together.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://www.financialcontent.com/article/globeprwire-2026-12-10-bots-vs-humans-how-much-of-polymarket-is-automated" target="_blank" rel="noopener">Horus Analytics, 2026</a>
+            <span class="t">the low count, about a tenth of the money</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.bloomberg.com/news/articles/2026-04-28/most-prediction-market-traders-are-losing-money-while-bots-rack-up-gains" target="_blank" rel="noopener">Bloomberg, 2026</a>
+            <span class="t">the high count, about three quarters</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.bayes.citystgeorges.ac.uk/__data/assets/pdf_file/0003/1017462/Wan-Chu-Cheong-Job-Market-Paper-2026-09.pdf" target="_blank" rel="noopener">Cheong, 2026</a>
+            <span class="t">finding AI agents on Polymarket</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1287/opre.33.2.427" target="_blank" rel="noopener">Clemen and Winkler, 1985</a>
+            <span class="t">what dependent sources are worth</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">Kim and others, 2025</a>
+            <span class="t">models that share wrong answers</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2605.00844" target="_blank" rel="noopener">Spiro, 2026</a>
+            <span class="t">three labs' models, errors correlated at 0.77</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2606.26583" target="_blank" rel="noopener">Begin and others, 2026</a>
+            <span class="t">ten agents worth 1.4 in a simulated market</span>
+          </li>
+          <li>
+            <a class="a" href="https://github.com/forecastingresearch/forecastbench-datasets" target="_blank" rel="noopener">ForecastBench</a>
+            <span class="t">individual human forecasts, public</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2609.05663" target="_blank" rel="noopener">DX Terminal Pro, 2026</a>
+            <span class="t">3,500 agents with real money</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1016/0304-405X(92)90023-Q" target="_blank" rel="noopener">Lakonishok, Shleifer and Vishny, 1992</a>
+            <span class="t">the herding measure</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.bankofengland.co.uk/working-paper/2022/why-you-should-not-use-the-lsv-herding-measure" target="_blank" rel="noopener">Jurkatis, 2022</a>
+            <span class="t">how that measure is biased</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1111/j.1540-6261.2010.01644.x" target="_blank" rel="noopener">Dasgupta, Prat and Verardo, 2011</a>
+            <span class="t">herding that predicts reversal</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1016/j.finmar.2010.07.005" target="_blank" rel="noopener">Khandani and Lo, 2011</a>
+            <span class="t">the quant funds in August 2007</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1073/pnas.2018340118" target="_blank" rel="noopener">Kleinberg and Raghavan, 2021</a>
+            <span class="t">one algorithm, many decision makers</span>
+          </li>
+          <li>
+            <a class="a" href="https://doi.org/10.1073/pnas.1618722114" target="_blank" rel="noopener">Mann and Helbing, 2017</a>
+            <span class="t">paying the accurate minority</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2606.29661" target="_blank" rel="noopener">Aitchison and others, 2026</a>
+            <span class="t">the least similar model adds the most</span>
+          </li>
+          <li>
+            <a class="a" href="https://docs.numer.ai/numerai-tournament/scoring" target="_blank" rel="noopener">Numerai</a>
+            <span class="t">paying for what the crowd does not have</span>
+          </li>
+          <li>
+            <a class="a" href="https://olas.network/blog/agent-explorer" target="_blank" rel="noopener">Olas agent explorer</a>
+            <span class="t">agents that are labelled as agents</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2604.07355" target="_blank" rel="noopener">Prediction Arena, 2026</a>
+            <span class="t">six models, real accounts</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/meta-markets.html">09 A market on how wrong the market is</a>
+            <span class="t">what shared errors do to a stack of markets</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/reflexivity.html">03 The price moves the thing it prices</a>
+            <span class="t">a feedback loop with no damping left</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/reflexivity.html">
+          <span class="dir">Previous</span>03 The price moves the thing it prices
+        </a>
+        <a class="next" href="/problems/wash-trading.html">
+          <span class="dir">Next</span>05 Some of the volume is decoration
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>
