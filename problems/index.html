@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Problems in Prediction Markets · Adam Szymański</title>
+    <meta name="description" content="Ten open problems in prediction markets, each explained three ways, with a concrete place to start. None of them are solved. Most can be started on a laptop this week." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Open Problems in Prediction Markets" />
+    <meta property="og:description" content="Ten open problems in prediction markets, each explained three ways, with a concrete place to start." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@a_szymanski_" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span>Problems
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Open problems</p>
+        <h1 class="ptitle">Ten things nobody has fully figured out.</h1>
+        <p class="standfirst">
+          Prediction markets pay people for being right about the future. Much of
+          what is load-bearing underneath them is still unsolved.
+        </p>
+      </header>
+
+      <section class="block">
+        <p class="lede">
+          These are the problems I keep running into. None of them are mine, and
+          the list is open. I would rather someone else cracked one than nobody
+          did. Parts of each one are solved, and I say where the known work stops.
+          Most can be started on a laptop this week with public data.
+        </p>
+        <p>
+          Each problem has three readings. Simple assumes nothing. Moderate
+          assumes you know what a market is. Technical is the state of the art
+          and the specific gap in it. Every page ends with where I would start
+          and what would count as a result, because a problem you cannot begin
+          on is just an interesting fact. Where I say I have not found something,
+          I looked and came up empty. If you know better, send it to me.
+        </p>
+        <p>
+          The order is roughly dependency. Somebody has to keep a
+          market open before its price is worth trusting. The price has to be trustworthy, and the
+          outcome settled fairly, before anyone can act on it. Later problems assume the earlier ones went well,
+          which they have not.
+        </p>
+        <p>
+          If you pick one up, tell me. I would rather compare notes than race.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Does it pay for itself?</h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="/problems/subsidies.html">
+              <span class="card-num">01</span>
+              <p class="card-title">Quiet markets are on life support.</p>
+              <p class="card-hook">
+                Even the biggest prediction markets, which now earn real fees,
+                still pay people to keep orders open. A quiet market has only a
+                little money to stay alive on. Where should it go?
+              </p>
+              <p class="card-tags">Mechanism design · Runnable on Manifold · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="/problems/who-pays.html">
+              <span class="card-num">02</span>
+              <p class="card-title">Almost nobody buys the answer.</p>
+              <p class="card-hook">
+                These markets produce a probability that often matches or beats
+                the experts. The fees come from people who want to bet, so the
+                accuracy is a side effect few people pay for.
+              </p>
+              <p class="card-tags">Economics · Needs one real buyer · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Can you trust the price?</h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="/problems/reflexivity.html">
+              <span class="card-num">03</span>
+              <p class="card-title">The price moves the thing it prices.</p>
+              <p class="card-hook">
+                A market says the bank fails. Depositors see it and withdraw.
+                The bank fails. The forecast was correct and it was also the
+                cause, and a good track record cannot tell those apart.
+              </p>
+              <p class="card-tags">Theory · Empirical · Hard identification · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="/problems/shadow-coordination.html">
+              <span class="card-num">04</span>
+              <p class="card-title">Thousands of traders, one opinion.</p>
+              <p class="card-hook">
+                Bots move between a tenth and three quarters of the money on
+                Polymarket, depending on who counts. If the AI ones learned from
+                overlapping data, they can move as one without ever
+                coordinating.
+              </p>
+              <p class="card-tags">Empirical · Public on-chain data · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="/problems/wash-trading.html">
+              <span class="card-num">05</span>
+              <p class="card-title">Some of the volume is decoration.</p>
+              <p class="card-hook">
+                About a quarter of the shares traded on Polymarket up to October
+                2025 look like wash trading, and nearly 60% in the worst week.
+                Every headline about volume sits on top of that.
+              </p>
+              <p class="card-tags">Data · Unglamorous · Becomes the reference · 3&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Can you settle it?</h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="/problems/resolution-independence.html">
+              <span class="card-num">06</span>
+              <p class="card-title">The referee holds a position.</p>
+              <p class="card-hook">
+                Hard disputes on Polymarket go to a token vote, and the voters
+                can hold the outcome they are voting on. In nearly one in five
+                disputes over a year, at least one did.
+              </p>
+              <p class="card-tags">Mechanism design · Auditable today · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="/problems/manipulation-ceiling.html">
+              <span class="card-num">07</span>
+              <p class="card-title">The thermometer paid $34,000.</p>
+              <p class="card-hook">
+                A Paris weather sensor jumped twice and two Polymarket accounts
+                reportedly won about $34,000. What it costs to fool a source
+                should cap what one attacker can win from it. I found no
+                platform that publishes that cost.
+              </p>
+              <p class="card-tags">Security · Catalogue project · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Can you act on it?</h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="/problems/decision-selection-bias.html">
+              <span class="card-num">08</span>
+              <p class="card-title">Decision markets can answer the wrong question.</p>
+              <p class="card-hook">
+                A decision market is meant to say what happens if you do X. The
+                answer can be contaminated by why you chose X. Hanson, who
+                proposed the idea, calls it a minor flaw. Others call it
+                fundamental.
+              </p>
+              <p class="card-tags">Causal inference · Futarchy data now exists · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>The frontier</h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="/problems/meta-markets.html">
+              <span class="card-num">09</span>
+              <p class="card-title">A market on how wrong the market is.</p>
+              <p class="card-hook">
+                Layer one prices the event. Layer two prices whether layer one
+                is right. Layer three prices layer two. Does it settle on the
+                truth, settle on something else, swing forever, or dissolve into
+                noise? The only tower I found settled below the truth.
+              </p>
+              <p class="card-tags">Theory · Simulation · My pick · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="/problems/combinatorial-makers.html">
+              <span class="card-num">10</span>
+              <p class="card-title">The ifs in science have no price.</p>
+              <p class="card-hook">
+                Science rarely stops at whether X works. It needs "X works given
+                Y and Z". One project priced those ifs until its funding ended
+                in 2015. I have not found a successor for science.
+              </p>
+              <p class="card-tags">Complexity theory · Built once, then lost · 4&nbsp;min&nbsp;read</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Working on one</h2>
+        <p>
+          I am reachable on X and Telegram, and I answer. If you get a result,
+          even a negative one, it is worth publishing. Several of these have only one
+          or two public attempts, so a failed attempt with a clear writeup moves
+          the field further than another survey.
+        </p>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://x.com/a_szymanski_" target="_blank">X</a>
+            <span class="t">@a_szymanski_</span>
+          </li>
+          <li>
+            <a class="a" href="https://t.me/adamszymanskidev" target="_blank">Telegram</a>
+            <span class="t">@adamszymanskidev</span>
+          </li>
+        </ul>
+      </section>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

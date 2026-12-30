@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decision markets can answer the wrong question · Open Problems</title>
+    <meta name="description" content="A decision market is meant to say what happens if you do X. The answer can be contaminated by why you chose X. Hanson, who proposed the idea, calls it a minor flaw. Others call it fundamental." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/decision-selection-bias.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Decision markets can answer the wrong question" />
+    <meta property="og:description" content="Conditional prices can give correlation where a decision needs causation. One known fix is a coin flip, which few boards would accept." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/decision-selection-bias.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>08
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 08 · Decision-selection bias · 4&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">Decision markets can answer the wrong question.</h1>
+        <p class="standfirst">
+          A decision market is meant to tell you what happens if you do X. What
+          it prices is how things go when X gets chosen, and the reasons for
+          choosing X get into the price. Robin Hanson, who proposed the idea,
+          calls this a minor flaw. Others call it fundamental.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Causal inference</span>
+          <span class="tag">Futarchy data now exists</span>
+          <span class="tag">Gates the revenue problem</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          An ordinary market asks what will happen. A decision maker has an if.
+          What happens to revenue if we hire this CEO? You run two markets, one
+          assuming you hire them and one assuming you do not. Only the market
+          matching your real decision pays out. The other is cancelled and
+          everyone gets their money back.
+        </p>
+        <p>
+          The trouble is what your choice gives away. Suppose traders think you
+          know things they do not, and that you will only hire this CEO if the
+          company is already doing well. Then the "we hired them" market is
+          pricing a company that was already doing well. It looks like the CEO
+          causes good results, when the decision only revealed what you already
+          knew.
+        </p>
+        <p>
+          One known fix is to let a coin make the decision some small part of
+          the time, and to count only the bets on those decisions. A coin knows
+          nothing, so its choice gives nothing away. Few boards would agree to
+          that.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          This is the gap between correlation and causation, inside a mechanism
+          built to produce causal answers. A conditional price says what traders
+          expect given that you chose X. You want to know what would happen if X
+          were simply done. The two match when your choice tells traders nothing
+          they did not already know. In most organisations the people deciding
+          know things the market does not. Letting the price make the decision
+          helps, but only if nothing new is learned between the bet and the
+          decision.
+        </p>
+        <p>
+          Hanson thinks this can be avoided in practice: let insiders trade,
+          price right before the decision, or reject a small share of proposals
+          at random. Two critics who write about this online, Dynomight and
+          Nicolas Rasmont, think the flaw runs deeper, and Rasmont doubts that a
+          little randomness rescues it. There is also a practical cost. If bets
+          only count when the coin decides, most of them get cancelled, and a
+          trader has little reason to do the work.
+        </p>
+        <p>
+          This matters because decision markets are already in use. Governing by
+          them is called futarchy. Jito, a crypto project, used a market on a
+          platform called MetaDAO in January 2025 to decide where some of its
+          fees go. Sanctum, another crypto project, runs its governance through
+          the same platform. The question also stands in the way of revenue,
+          since a causal answer is exactly what a paying customer wants.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          Let <code>D</code> be the decision, <code>Y</code> the outcome and
+          <code>I</code> what traders know. The market gives <code>E[Y | D = d,
+          I]</code>. The decision maker needs <code>E[Y | do(D = d), I]</code>.
+          The two agree when, given <code>I</code>, <code>D</code> is
+          independent of the potential outcomes. A decision maker with private
+          information breaks that.
+        </p>
+        <p>
+          Full randomisation fixes this and is politically dead. The partial
+          version commits in advance to a small probability <code>ε</code> of
+          deciding by random draw, with contracts that pay only when the draw
+          decides. Those prices carry no selection bias for any <code>ε</code>
+          above zero. The expected cost is <code>ε</code> times the gap between
+          your usual decision and a random one.
+        </p>
+        <p>
+          The strain shows up elsewhere. With a fair coin, any one bet survives
+          with probability <code>ε/2</code>, because the draw has to decide and
+          also land on that side. And for a fixed number of decisions the
+          variance of what you can check grows like <code>1/ε</code>. You can
+          scale payouts up to keep traders interested, but Chen and co-authors
+          show that the smaller the probability, the larger the sponsor's
+          worst-case loss. Hanson has floated 1%, and 5% for a milder version
+          that only rejects at random. Rasmont argues 5% is too little. I have
+          not found anyone who derived a number, or a live market that uses one.
+        </p>
+        <p>
+          The second route is to bound the bias and live with it. If the outcome
+          is bounded and yes gets chosen with probability <code>p</code>, the
+          yes price is off by at most <code>1 - p</code> times the outcome's
+          range. So when yes is almost certain, its price is close to right.
+          Apply the same bound to the difference between yes and no, and the
+          interval always contains zero, so on its own it can never tell you
+          which is better. This is Manski's work on missing outcomes. The open
+          question is which extra assumptions make the interval narrow enough to
+          use.
+        </p>
+        <p>
+          The third route is a rule fixed in advance. With a hard cutoff, the
+          projects just above and just below it are nearly alike, so the cutoff
+          works a little like a coin. Optimism compared the 5 projects its
+          play-money futarchy picked with the 17 it passed over. The evidence
+          was mixed and the sample small. It was also every pick against every
+          reject, and not the ones near the line, so it is not yet a test of
+          this route.
+        </p>
+        <p>
+          The data is new. On-chain futarchy leaves a public record of
+          conditional prices next to the outcome of the option that was chosen.
+          I have not found a published study of this bias in the real-money
+          record.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Collect the on-chain futarchy record. Jito and Sanctum on MetaDAO
+            are a start. For each decision, note the final prices, the outcome,
+            and who could still change the decision after trading began. You
+            only ever see the branch that was chosen, so this tests the
+            forecasts and not yet the bias.
+          </li>
+          <li>
+            Start from Hanson's 1% and 5%. Work out what each one costs, and how
+            many decisions it takes before the answer beats the noise. That
+            makes the fix negotiable instead of taboo.
+          </li>
+          <li>
+            Try to bound the bias without randomising. The plain bound never
+            says which option is better, so name the extra assumption that would
+            narrow it.
+          </li>
+          <li>
+            Hunt for rules that were fixed in advance, like a score threshold.
+            Only the cases just above and just below the line can stand in for
+            the coin.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          A value for <code>ε</code> that somebody derived, or a bound on the
+          bias that is narrow enough to act on. Either one gives an organisation
+          something concrete to say yes or no to.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://www.overcomingbias.com/p/futarchys-minor-flaw" target="_blank" rel="noopener">Hanson, Futarchy's Minor Flaw</a>
+            <span class="t">the case that it is small</span>
+          </li>
+          <li>
+            <a class="a" href="https://dynomight.net/futarchy/" target="_blank" rel="noopener">Dynomight</a>
+            <span class="t">the case that it is fundamental</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.lesswrong.com/posts/mW4ypzR6cTwKqncvp/futarchy-is-parasitic-on-what-it-tries-to-govern" target="_blank" rel="noopener">Rasmont, 2026</a>
+            <span class="t">why a little randomness may not help</span>
+          </li>
+          <li>
+            <a class="a" href="https://link.springer.com/chapter/10.1007/978-3-642-25510-6_7" target="_blank" rel="noopener">Chen, Kash, Ruberry and Shnayder, 2011</a>
+            <span class="t">randomness against worst-case loss</span>
+          </li>
+          <li>
+            <a class="a" href="https://gov.optimism.io/t/futarchy-v1-preliminary-findings/10062" target="_blank" rel="noopener">Optimism, 2025</a>
+            <span class="t">5 picked, 17 passed over</span>
+          </li>
+          <li>
+            <a class="a" href="https://metadao.fi/companies/jito-dao" target="_blank" rel="noopener">Jito on MetaDAO</a>
+            <span class="t">a real decision, with its prices</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/who-pays.html">02 Almost nobody buys the answer</a>
+            <span class="t">the customer this would unlock</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/reflexivity.html">03 The price moves the thing it prices</a>
+            <span class="t">the same causal tangle from the other end</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/manipulation-ceiling.html">
+          <span class="dir">Previous</span>07 The thermometer paid $34,000
+        </a>
+        <a class="next" href="/problems/meta-markets.html">
+          <span class="dir">Next</span>09 A market on how wrong the market is
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

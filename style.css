@@ -1,0 +1,2108 @@
+/* ==================================================================== *
+ * Adam Szymański — design system
+ *
+ * A single grotesque, three page themes that cross-fade, one fixed media
+ * plate that never moves, and a copy stack whose children rise into
+ * place over it beat by beat.
+ * ==================================================================== */
+
+/* -------------------------------------------------------------------- *
+ * 1. Tokens
+ * -------------------------------------------------------------------- */
+:root {
+  --font-primary: "Plus Jakarta Sans", Helvetica, Arial, sans-serif;
+
+  /* Motion. --easing drives theme + footer fades; --easing-plate drives
+     the picture's inner slide, on --dur-plate. The copy's staggered
+     reveal is inline-style-driven per child (see app.js) rather than one
+     CSS transition, so its several durations and two easings — enter
+     cubic-bezier(0.16, 1, 0.3, 1), exit cubic-bezier(0.4, 0, 0.9, 0.4) —
+     live there instead of here; app.js's PLATE_MS must match --dur-plate. */
+  --easing: cubic-bezier(0.45729, -0.0024313, 0.760957, 1.01076);
+  --easing-plate: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-theme: 0.6s;
+  --dur-plate: 1.05s;
+
+  /* Palette */
+  --c-black: #000;
+  --c-white: #fff;
+  --c-blue: #deebf3;
+  --c-mark: #d7e4eb;
+  --c-mark-hover: #b7ccd9;
+  --c-grey: #66747c;
+  --c-grey-soft: #acb6bc;
+  --c-stone: #9bafbb;
+
+  /* Stage geometry — the numbers the whole composition hangs off. */
+  --inset: 40px;
+  --nav-top: 40.3333svh;
+  --nav-left: calc(8.33333vw + 35px);
+
+  /* Copy sits inside the media plate, so it gets a larger, tighter scale
+     than a beside-the-picture layout would carry. --copy-top is a
+     fallback only — app.js solves the real value once it has measured
+     the tallest beat and the plate that encloses it, and writes it back
+     here as an inline custom property. */
+  --copy-top: 38.7778svh;
+  --copy-left: calc(25vw + 60px);
+  --copy-w: min(720px, 48vw);
+  --copy-fs: 58px;
+  --copy-lh: 1.08;
+  --copy-ls: -0.018em;
+  --sub-fs: 19px;
+  --sub-mt: 30px;
+
+  /* The plate — the one fixed window the six clips play inside. Also
+     solved and written back by app.js; the aspect ratio is the clips'
+     own, 484:280, so nothing is ever cropped to fit. */
+  --plate-top: 22svh;
+  --plate-left: calc(25vw + 4px);
+  --plate-w: min(1040px, 62vw);
+  --plate-h: calc(min(1040px, 62vw) * 0.5787);
+
+  /* The emphasis band. An inline background paints the font's *content
+     area* — 1.271em in Plus Jakarta Sans (ascent 1.042 + descent 0.229) —
+     which is taller than the line-height of the beat copy, so the bands
+     on consecutive lines would otherwise overlap. These paint a gradient
+     of a set height instead.
+
+     The height is the beat copy's line-height exactly, which is the most
+     the band can take before it overlaps again, and the only value that
+     leaves no seam: a mark running over several lines reads as one
+     continuous block rather than as stripes. The offset is measured from
+     the top of the content area, so the band starts 1.042 - 0.821 =
+     0.221em down regardless of line-height. Document copy is set looser
+     than its line-height assumes, so there the same band leaves a gap.
+     --copy-lh is 1.08 at desktop/medium and 1.1 on a phone (see section
+     11) — --mark-band-h follows it at the same breakpoint. */
+  --mark-band-h: 1.08em;
+  --mark-band-y: 0.221em;
+
+  /* Tallest wordmark in the /work/ label column, and so the height every
+     heading box in that column takes. */
+  --mark-box: 42px;
+
+  /* Document pages: 1130px grid, 325 + 248 + 556 */
+  --doc-grid: 1130px;
+  --doc-col-a: 325px;
+  --doc-col-b: 556px;
+  --doc-gap: 248px;
+}
+
+/* The band's colour lives in a registered property so it can be
+   transitioned; a plain custom property inside a gradient cannot be. */
+@property --mark-paint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* -------------------------------------------------------------------- *
+ * 2. Reset
+ * -------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The stage does not scroll; stop the rubber-band from showing bare page. */
+html.js:has(.stage),
+html.js:has(.stage) body {
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  background: var(--c-black);
+}
+
+img,
+svg,
+video {
+  display: block;
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--c-mark);
+  color: var(--c-black);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 1px solid;
+  outline-offset: 4px;
+}
+
+/* -------------------------------------------------------------------- *
+ * 3. Themes
+ *
+ * `.page[data-theme]` recolours everything. The transition on
+ * background-color/color is what makes a beat change feel like one move.
+ * -------------------------------------------------------------------- */
+.page {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--fg);
+  background: var(--bg);
+  transition: background-color var(--dur-theme) var(--easing),
+    color var(--dur-theme) var(--easing);
+}
+
+.page[data-theme="dark"] {
+  --bg: #000;
+  --fg: #fff;
+  --chrome-fg: #fff;
+  --chrome-panel: #000;
+  --sig: invert(1) brightness(2);
+  --mark-bg: rgba(215, 228, 235, 0.16);
+  --rule: rgba(255, 255, 255, 0.14);
+  --dim: #acb6bc;
+  --chrome-label: #d7e4eb;
+  --glow: rgba(215, 228, 235, 0.085);
+  --grain-blend: screen;
+  --grain-op: 0.04;
+  /* 30% of a clip reads far heavier on white than on black, so the plate
+     is dimmed by theme, not by one fixed opacity — the copy has to stay
+     at full contrast on all three. */
+  --plate-op: 0.3;
+}
+
+.page[data-theme="blue"] {
+  --bg: #deebf3;
+  --fg: #000;
+  --chrome-fg: #050505;
+  --chrome-panel: #fff;
+  --sig: none;
+  --mark-bg: #c3d8e5;
+  --rule: rgba(0, 0, 0, 0.12);
+  /* #66747c, the grey the other themes use, is 3.97:1 on this blue;
+     this is the same grey taken down to 4.52:1. */
+  --dim: #5e6b72;
+  --chrome-label: #5e6b72;
+  --glow: rgba(0, 0, 0, 0.022);
+  --grain-blend: multiply;
+  --grain-op: 0.02;
+  --plate-op: 0.15;
+}
+
+.page[data-theme="light"] {
+  --bg: #fff;
+  --fg: #000;
+  --chrome-fg: #050505;
+  --chrome-panel: #fff;
+  --sig: none;
+  --mark-bg: #d7e4eb;
+  --rule: rgba(0, 0, 0, 0.1);
+  --dim: #66747c;
+  --chrome-label: #66747c;
+  --glow: rgba(0, 0, 0, 0.02);
+  --grain-blend: multiply;
+  --grain-op: 0.018;
+  --plate-op: 0.13;
+}
+
+/* -------------------------------------------------------------------- *
+ * 4. Backdrop — two very soft pools of light over film grain.
+ *
+ * Large blurred radial gradients on a slow drift, standing in for the
+ * looping ambient video a page like this would otherwise carry.
+ * -------------------------------------------------------------------- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 62%);
+  filter: blur(30px);
+  transition: background var(--dur-theme) var(--easing);
+  will-change: transform;
+}
+
+.glow-a {
+  width: 92vmax;
+  height: 92vmax;
+  top: -34vmax;
+  left: -22vmax;
+  animation: drift-a 64s ease-in-out infinite;
+}
+
+.glow-b {
+  width: 74vmax;
+  height: 74vmax;
+  right: -24vmax;
+  bottom: -26vmax;
+  animation: drift-b 82s ease-in-out infinite;
+}
+
+.grain {
+  position: absolute;
+  inset: -20%;
+  opacity: var(--grain-op);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(5vw, 4vh);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-5vw, -4vh);
+  }
+}
+
+/* -------------------------------------------------------------------- *
+ * 5. Chrome — header and footer, shared by every page
+ * -------------------------------------------------------------------- */
+.site-header,
+.site-footer {
+  --chrome-muted: color-mix(in srgb, var(--chrome-fg) 50%, transparent);
+  color: var(--chrome-fg);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 50;
+  top: 29px;
+  left: var(--inset);
+  right: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+
+.site-header .logo {
+  display: flex;
+  align-items: center;
+  /* A 44px tall target around a 15px signature; the margins give the
+     extra height back, so the header row stays 28px. */
+  height: 44px;
+  margin: -8px 0;
+}
+
+.site-header .logo img {
+  width: 104px;
+  height: auto;
+  filter: var(--sig, none);
+  transition: filter var(--dur-theme) var(--easing);
+}
+
+.site-header .nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-header .nav a {
+  padding: 18px 10px;
+  margin: -8px 0;
+  line-height: 8px;
+  transition: opacity 0.16s;
+}
+
+.site-header .nav a:hover {
+  opacity: 0.55;
+}
+
+.site-header .nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.site-footer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26.47% 35.59% 1fr auto;
+  align-items: end;
+  width: 100%;
+  min-height: 74px;
+  padding: 23px var(--inset) 24px;
+}
+
+.site-footer .copyright {
+  width: 130px;
+  margin: 0;
+  color: var(--chrome-muted);
+  line-height: 1.25;
+}
+
+.footer-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.footer-group > span {
+  margin-right: -10px;
+  color: var(--chrome-label, var(--c-grey));
+}
+
+.site-footer a {
+  /* The words are 12px; the target is 44px tall. The negative margins
+     take the padding back so the footer keeps its height. */
+  display: inline-block;
+  padding: 14px 6px;
+  margin: -14px -6px;
+  color: var(--chrome-muted);
+  transition: color 0.16s;
+}
+
+.site-footer a:hover {
+  color: var(--chrome-fg);
+}
+
+.footer-end {
+  justify-self: end;
+}
+
+/* -------------------------------------------------------------------- *
+ * 6. The stage — the beat experience on the home page
+ * -------------------------------------------------------------------- */
+.experience {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 100svh;
+}
+
+/* Section nav — the beat list. */
+.sections {
+  position: absolute;
+  z-index: 3;
+  top: var(--nav-top);
+  left: var(--nav-left);
+  display: grid;
+  gap: 16px;
+}
+
+.sections button {
+  position: relative;
+  padding: 0;
+  font: 400 16px / 13px var(--font-primary);
+  letter-spacing: -0.01em;
+  text-align: left;
+  /* 0.55 is the lowest that keeps clickable text at 4.5:1 on every theme. */
+  opacity: 0.55;
+  transition: opacity 0.2s var(--easing);
+}
+
+.sections button.is-selected,
+.sections button:hover {
+  opacity: 1;
+}
+
+.sections button span {
+  position: absolute;
+  left: -27px;
+  opacity: 0;
+  transition: opacity 0.2s var(--easing);
+}
+
+.sections button.is-selected span {
+  opacity: 1;
+}
+
+.sections button:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Copy stack — every beat is absolutely stacked at the same origin, over
+   the media plate; see the .copy rule below for how a beat transitions. */
+.copies {
+  position: absolute;
+  z-index: 2;
+  top: var(--copy-top);
+  left: var(--copy-left);
+  width: var(--copy-w);
+}
+
+/* The copy sits on the plate rather than beside it, so a full-screen
+   slide would fight the picture it is standing on. Instead the block
+   holds its position and its own parts travel — the headline one
+   rendered line at a time out of its own mask, the rest as whole
+   blocks. See app.js's revealIn/revealOut, which drive each unit's
+   transform, opacity and clip-path directly so they can stagger, and
+   which flip the direction of travel to follow the gesture. The article
+   itself only ever toggles visibility. */
+.copy {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.copy.is-current {
+  pointer-events: auto;
+}
+
+.copy.is-current,
+.copy.is-leaving {
+  visibility: visible;
+}
+
+.copy p {
+  margin: 0;
+  font-size: var(--copy-fs);
+  font-weight: 300;
+  line-height: var(--copy-lh);
+  letter-spacing: var(--copy-ls);
+  font-feature-settings: "liga" 0;
+  text-wrap: pretty;
+}
+
+/* A headline is balanced, so it never ends on one word ("sports.") or
+   strands one mid-way ("economies'"). The sub-line stays pretty. */
+.copy p:not(.sub) {
+  text-wrap: balance;
+}
+
+/* Line masks for the headline. app.js cuts the paragraph into one .line
+   per rendered line box once the text has been laid out, so each line can
+   rise out of a window of its own instead of the whole block moving as
+   one; `.is-split` is set on the same pass and is the only thing that
+   turns this geometry on, so an unsplit paragraph (no JS, or before the
+   cut) is untouched.
+
+   The mask has to be a little taller than the line box or it would shave
+   the glyphs, whose content area is 1.271em against a 1.08em line — hence
+   the padding. The matching negative margin takes the height back, so a
+   split paragraph measures exactly as tall as it did unsplit and the
+   plate solved from it does not move. The margins must not collapse into
+   each other for that to hold, which is the whole reason the paragraph
+   becomes a flex column. */
+.copy p.is-split {
+  display: flex;
+  flex-direction: column;
+}
+
+.copy .line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0;
+  margin: -0.14em 0;
+}
+
+.copy .line-in {
+  display: block;
+}
+
+.copy .sub {
+  margin-top: var(--sub-mt);
+  font-size: var(--sub-fs);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--dim);
+}
+
+.copy .sub a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  /* The hover block is the same band as .mark, so the one emphasis device
+     behaves the same wherever it appears. Transparent until hovered. */
+  background-image: linear-gradient(var(--mark-paint), var(--mark-paint));
+  background-repeat: no-repeat;
+  background-size: 100% var(--mark-band-h);
+  background-position: 0 var(--mark-band-y);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: --mark-paint 0.16s;
+}
+
+.copy .sub a:hover {
+  --mark-paint: var(--mark-bg);
+}
+
+/* The highlight is this system's one piece of colour in running
+   copy. It is used there for links; here also for the load-bearing phrase.
+   It is painted as a band of a set height rather than as a plain
+   background — see --mark-band-h in section 1 for why. */
+.mark {
+  --mark-paint: var(--mark-bg);
+  background-image: linear-gradient(var(--mark-paint), var(--mark-paint));
+  background-repeat: no-repeat;
+  background-size: 100% var(--mark-band-h);
+  background-position: 0 var(--mark-band-y);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+a.mark {
+  transition: --mark-paint 0.16s;
+}
+
+a.mark:hover {
+  --mark-paint: var(--c-mark-hover);
+}
+
+/* Action buttons on the closing beat. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 26px;
+}
+
+.actions a {
+  display: block;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 10px;
+  letter-spacing: 0;
+  color: #fff;
+  background: var(--c-grey);
+  border: 1px solid rgba(102, 116, 124, 0.48);
+  transition: background 0.16s, color 0.16s;
+}
+
+.actions a:hover {
+  background: #52606a;
+}
+
+.actions a.ghost {
+  color: var(--c-grey-soft);
+  background: none;
+}
+
+.actions a.ghost:hover {
+  color: var(--fg);
+  background: none;
+}
+
+/* Wordmarks on the work beat, sized to a common cap height rather than a
+   common box — 10bips and Blueprints are lockups, Touchmarket a bare
+   wordmark. Same rule as `.project-mark` on /work/. */
+.work-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px 34px;
+  margin-top: 34px;
+}
+
+.work-marks a {
+  display: block;
+  padding: 10px 0;
+  margin: -10px 0;
+  opacity: 0.66;
+  transition: opacity 0.18s var(--easing);
+}
+
+.work-marks a:hover {
+  opacity: 1;
+}
+
+.work-marks img {
+  width: auto;
+  filter: var(--sig);
+}
+
+.work-marks .mark-blueprints {
+  height: 26px;
+}
+
+.work-marks .mark-touchmarket {
+  height: 22px;
+}
+
+.work-marks .mark-10bips {
+  height: 35px;
+}
+
+.work-marks .mark-nijinn {
+  height: 30px;
+  /* Its letters stand on 25.7 of 36: the tile and the j hang below them,
+     so centred in the row they float above the others' baseline. 11% of
+     its own height brings them down onto it at every size. */
+  transform: translateY(11%);
+}
+
+/* -------------------------------------------------------------------- *
+ * 7. Media plate
+ *
+ * One fixed window instead of two floating frames. Its geometry — set
+ * by app.js, which measures the tallest beat's rendered copy and solves
+ * a plate that encloses it — never changes once mounted; every beat,
+ * including the last one, uses the exact same top/left/width/height.
+ * Only the clip inside the window changes, by an inner vertical slide
+ * clipped to the plate's own edges rather than the whole frame moving.
+ * The plate sits behind the copy (lower z-index than .copies) and is
+ * dimmed per theme via --plate-op so the copy stays legible over it.
+ * -------------------------------------------------------------------- */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.media-window {
+  position: absolute;
+  top: var(--plate-top);
+  left: var(--plate-left);
+  width: var(--plate-w);
+  height: var(--plate-h);
+  overflow: hidden;
+}
+
+.media-beat {
+  position: absolute;
+  inset: 0;
+}
+
+.media-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--plate-op, 0.3);
+  transition: transform var(--dur-plate) var(--easing-plate),
+    opacity var(--dur-theme) var(--easing);
+}
+
+.media-beat.is-current .media-plate {
+  z-index: 2;
+  transform: translate3d(0, 0, 0);
+}
+
+.media-beat.is-past .media-plate {
+  z-index: 1;
+  transform: translate3d(0, -100%, 0);
+}
+
+.media-beat.is-future .media-plate {
+  z-index: 1;
+  transform: translate3d(0, 100%, 0);
+}
+
+/* The footer only exists on the closing beat. It is taken out of flow so
+   the stage stays exactly one viewport tall and nothing ever scrolls. */
+.experience > .site-footer {
+  position: absolute;
+  z-index: 40;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-theme) var(--easing),
+    visibility 0s linear var(--dur-theme);
+}
+
+.page.is-ending > .experience > .site-footer {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* The progress bar and the next beat. Phone only; the 760 block turns
+   them on. */
+.progress,
+.next-beat {
+  display: none;
+}
+
+/* Keyboard-reachable beat stepping, revealed on focus only. The box
+   itself takes no taps: unrevealed, it would sit invisibly over the
+   phone's next-beat tab and swallow them. */
+.step-controls {
+  position: absolute;
+  z-index: 10;
+  bottom: 18px;
+  left: var(--inset);
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.step-controls button {
+  padding: 8px;
+  font: 400 12px var(--font-primary);
+  color: inherit;
+  border: 1px solid;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.step-controls:focus-within button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.step-controls button:disabled {
+  display: none;
+}
+
+/* -------------------------------------------------------------------- *
+ * 8. No-JS fallback — the stage collapses into an ordinary document.
+ * -------------------------------------------------------------------- */
+html:not(.js) .sections,
+html:not(.js) .step-controls,
+html:not(.js) .next-beat {
+  display: none;
+}
+
+html:not(.js) .stage {
+  min-height: 0;
+  padding: 150px var(--inset) 40px;
+}
+
+html:not(.js) .copies {
+  position: static;
+  width: min(720px, 100%);
+}
+
+html:not(.js) .copy {
+  position: static;
+  visibility: visible;
+  pointer-events: auto;
+  margin-bottom: 72px;
+}
+
+html:not(.js) .media {
+  display: none;
+}
+
+html:not(.js) .experience > .site-footer {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* -------------------------------------------------------------------- *
+ * 9. Document pages — /work/ and /problems/
+ *
+ * Same grotesque, always light, laid out on a fixed content grid: a
+ * 325px label column, a 248px gutter, a 556px measure.
+ * -------------------------------------------------------------------- */
+/* Colour comes from .page[data-theme="light"]; .doc only sets the
+   reading layout. */
+.doc {
+  padding-top: 178px;
+}
+
+.doc-main {
+  width: min(100% - 80px, var(--doc-grid));
+  margin-left: max(var(--inset), calc(50vw - var(--doc-grid) / 2));
+}
+
+.doc .crumb {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 26px;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+.doc .crumb a {
+  /* 44px tall to a finger; the margins give the height back. */
+  display: inline-block;
+  padding: 14px 0;
+  margin: -14px 0;
+  transition: color 0.16s;
+}
+
+.doc .crumb a:hover {
+  color: #000;
+}
+
+.doc .crumb .slash {
+  opacity: 0.45;
+}
+
+.doc .top {
+  display: grid;
+  grid-template-columns: var(--doc-col-a) minmax(0, var(--doc-col-b));
+  column-gap: var(--doc-gap);
+  align-items: start;
+  margin-bottom: 120px;
+}
+
+.doc .eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+  line-height: 1.3;
+}
+
+.doc .ptitle {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.doc .standfirst {
+  margin: 20px 0 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.doc .tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.doc .tag {
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+.doc .block,
+.doc .tier {
+  display: grid;
+  grid-template-columns: var(--doc-col-a) minmax(0, var(--doc-col-b));
+  column-gap: var(--doc-gap);
+  align-items: start;
+  padding-bottom: 62px;
+  margin-bottom: 62px;
+  position: relative;
+}
+
+.doc .block::after,
+.doc .tier::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 4px;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.doc .block:last-of-type::after,
+.doc .tier:last-of-type::after {
+  display: none;
+}
+
+/* Header row placement: the heading holds the label column, the
+   standfirst sits in the measure column. */
+.doc .top .eyebrow,
+.doc .top .ptitle {
+  grid-column: 1;
+}
+
+.doc .top .ptitle {
+  margin-top: 14px;
+}
+
+.doc .top .standfirst,
+.doc .top .tagrow {
+  grid-column: 2;
+}
+
+.doc .top .standfirst {
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+
+.doc .top .tagrow {
+  grid-row: 3;
+  margin-top: 34px;
+}
+
+.doc h2 {
+  grid-column: 1;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.doc .h2note {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+.doc .block > :not(h2),
+.doc .tier > :not(h2) {
+  grid-column: 2;
+}
+
+.doc p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+/* The three readings get a density ladder: Simple is the most generous,
+   Technical the most compact. */
+.doc .tier-1 p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.doc .tier-3 p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.doc p + p {
+  margin-top: 18px;
+}
+
+.doc .lede {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.doc .lede + p {
+  margin-top: 28px;
+}
+
+.doc .result {
+  background: var(--mark-bg);
+  padding: 20px 22px;
+}
+
+.doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 1px 5px;
+}
+
+.doc ol.steps {
+  counter-reset: step;
+}
+
+.doc ol.steps li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.doc ol.steps li + li {
+  margin-top: 16px;
+}
+
+.doc ol.steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+.doc ul.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc ul.list li:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.doc ul.list li .a {
+  /* 44px tall inside the row's own 14px padding. */
+  display: inline-block;
+  padding: 11px 0;
+  margin: -11px 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  transition: color 0.16s;
+}
+
+.doc ul.list li .a::after {
+  content: " ↗";
+  color: var(--dim);
+}
+
+/* ↗ marks a link that leaves the site; a link to another page here gets
+   a plain arrow. */
+.doc ul.list li .a[href^="/"]::after {
+  content: " →";
+}
+
+.doc ul.list li .a:hover {
+  color: var(--dim);
+}
+
+.doc ul.list li .t {
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+/* Problem cards. */
+.doc .cards {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
+}
+
+.doc a.card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  padding: 26px 4px;
+  background: #fff;
+  transition: background 0.18s;
+}
+
+.doc a.card:hover {
+  background: #f4f7f9;
+}
+
+.doc .card-num {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+  padding-top: 6px;
+}
+
+.doc .card-title,
+.doc .card-hook,
+.doc .card-tags {
+  grid-column: 2;
+}
+
+.doc .card-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.doc .card-hook {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.doc .card-tags {
+  margin: 14px 0 0;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+/* Prev / next. */
+.doc .pnav {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+  margin-top: 40px;
+}
+
+.doc .pnav a {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--c-grey);
+  transition: color 0.16s;
+}
+
+.doc .pnav a:hover {
+  color: #000;
+}
+
+.doc .pnav .dir {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+
+.doc .pnav .next {
+  text-align: right;
+}
+
+.doc-footer {
+  margin-top: 160px;
+}
+
+/* Attribution for the CC BY clips on the home page, which the home
+   footer links to. Chrome-sized and muted: it is a notice, not copy. */
+.credits {
+  width: 1132.5px;
+  max-width: calc(100% - 80px);
+  margin: 96px 0 0 max(var(--inset), calc(50vw - 565px));
+}
+
+.credits p {
+  max-width: 556px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--c-grey);
+}
+
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.credits + .doc-footer {
+  margin-top: 64px;
+}
+
+/* -------------------------------------------------------------------- *
+ * 10. /work/ — intro, hero, project rows
+ * -------------------------------------------------------------------- */
+.introduction {
+  display: grid;
+  grid-template-columns: var(--doc-col-a) 531px;
+  column-gap: 250px;
+  min-height: 165px;
+  margin-left: max(var(--inset), calc(50vw - 565px));
+}
+
+.introduction h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.introduction p {
+  margin: 10px 0 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.introduction p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.hero {
+  position: relative;
+  aspect-ratio: 1360 / 448;
+  width: calc(100% - 80px);
+  margin: 24px auto 0;
+  overflow: hidden;
+  background: var(--c-stone);
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-list {
+  width: 1132.5px;
+  max-width: calc(100% - 80px);
+  margin: 184px 0 0 max(var(--inset), calc(50vw - 565px));
+}
+
+.project-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--doc-col-a) var(--doc-col-b);
+  column-gap: var(--doc-gap);
+  align-items: start;
+  padding-bottom: 62px;
+  margin-bottom: 91px;
+}
+
+.project-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 4px;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.project-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.project-row:last-child::after {
+  display: none;
+}
+
+.project-copy {
+  display: grid;
+  grid-template-rows: 17px auto;
+  row-gap: 120px;
+}
+
+.project-copy h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.project-meta {
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+  line-height: 1.3;
+}
+
+/* A company shows its wordmark where a project shows a text heading. The
+   five marks are built differently — 10bips and Blueprints are lockups,
+   Touchmarket a bare wordmark, TCM a boxed logotype, Varp a wordmark with a
+   glyph for its A — so they are sized to a common *cap height* (~17px,
+   matching the 24px h2 beside them), not to a common box. TCM's frame
+   therefore sits taller than the rest; that is the mark, not an error.
+
+   Every heading in this column gets the same box so a logo row and a text
+   row put their `learn-more` on the same line. */
+.project-details > h2 {
+  display: flex;
+  align-items: center;
+  min-height: var(--mark-box);
+}
+
+.project-mark img {
+  width: auto;
+  filter: var(--sig);
+}
+
+.project-mark .mark-blueprints {
+  height: 30px;
+}
+
+.project-mark .mark-touchmarket {
+  height: 26px;
+}
+
+.project-mark .mark-tcm {
+  height: 42px;
+}
+
+.project-mark .mark-varp {
+  height: 30px;
+}
+
+.project-mark .mark-10bips {
+  height: 40px;
+}
+
+.project-details p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.learn-more {
+  display: block;
+  width: fit-content;
+  margin-top: 38px;
+  font-size: 15.759px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  color: var(--c-grey);
+  transition: color 0.18s;
+}
+
+.learn-more:hover {
+  color: #000;
+}
+
+.project-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 556 / 297;
+  width: 100%;
+  overflow: hidden;
+  background: var(--c-mark);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.learn-more:focus-visible,
+.project-media:focus-visible {
+  outline-offset: 4px;
+}
+
+/* -------------------------------------------------------------------- *
+ * 11. Responsive
+ * -------------------------------------------------------------------- */
+@media (max-width: 1200px) and (min-width: 761px) {
+  :root {
+    --copy-w: 48vw;
+    --copy-left: calc(25vw + 44px);
+    --copy-fs: clamp(34px, 3.8vw, 58px);
+    --sub-fs: clamp(16px, 1.45vw, 19px);
+    --sub-mt: 26px;
+    --nav-left: calc(8.3333vw + 20px);
+  }
+
+  .sections button {
+    font-size: 14px;
+  }
+}
+
+/* A short desktop or laptop window has to hold the display line, the
+   sub-line, the plate around them and (on the closing beat) the footer
+   in one screen, so the type comes down rather than the plate cropping
+   the picture or the copy overhanging it. Independent of width — a wide
+   but short window needs this as much as a narrow one does. */
+@media (min-width: 761px) and (max-height: 700px) {
+  :root {
+    --copy-w: 48vw;
+    --copy-left: calc(25vw + 44px);
+    --copy-fs: clamp(30px, 3.2vw, 46px);
+    --sub-fs: 16px;
+    --sub-mt: 22px;
+  }
+}
+
+@media (max-width: 1190px) {
+  :root {
+    --doc-gap: 60px;
+  }
+
+  .doc-main {
+    width: calc(100% - 80px);
+    margin-left: var(--inset);
+  }
+
+  .doc .top,
+  .doc .block,
+  .doc .tier,
+  .project-row {
+    grid-template-columns: minmax(220px, var(--doc-col-a)) minmax(0, 1fr);
+  }
+
+  .introduction {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 1fr);
+    column-gap: 60px;
+    width: calc(100% - 80px);
+    margin-left: var(--inset);
+  }
+
+  .project-list {
+    width: calc(100% - 80px);
+    margin-left: var(--inset);
+  }
+
+  .project-copy {
+    grid-template-rows: auto auto;
+    row-gap: 80px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .site-footer {
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+  }
+
+  .footer-group {
+    grid-column: 1 / -1;
+  }
+
+  .footer-end {
+    grid-area: 1 / 2;
+  }
+}
+
+/* The compact layouts: phones, portrait tablets, and any screen in
+   landscape that is 500px tall or less. They share the progress bar, the
+   Next cue and the compact footer; the landscape block near the end of
+   this file then moves the picture beside the copy instead of under it.
+   app.js reads the same three conditions (COMPACT_QUERY). */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px), (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --inset: 20px;
+    --copy-top: 35svh;
+    --copy-left: 20px;
+    --copy-w: calc(100% - 40px);
+    --copy-fs: clamp(30px, 7.6vw, 44px);
+    --copy-lh: 1.1;
+    --copy-ls: -0.015em;
+    --sub-fs: 16px;
+    --sub-mt: 22px;
+    --mark-band-h: 1.1em;
+  }
+
+  .site-header {
+    top: 24px;
+  }
+
+  .site-header .nav {
+    gap: 0;
+  }
+
+  .site-header .nav a {
+    padding: 18px 8px;
+  }
+
+  /* X is one letter; widen its target without moving the glyph. */
+  .site-header .nav a:last-child {
+    padding-right: 12px;
+    padding-left: 12px;
+    margin-right: -4px;
+  }
+
+  .stage {
+    min-height: 100svh;
+  }
+
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    top: 122px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .sections button {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .sections button span {
+    display: none;
+  }
+
+  /* Only the current beat is named up top, under the progress bar; the
+     next one is named over the bottom of the picture (.next-beat below). */
+  .sections button:not(.is-selected) {
+    display: none;
+  }
+
+  .step-controls {
+    display: none;
+  }
+
+  /* The contact buttons are the whole point of the closing beat; on a
+     touch screen each is 44px tall. */
+  .actions a {
+    padding: 17px 14px;
+  }
+
+  /* The progress bar: one segment per beat (app.js builds it from the
+     section list), past and current solid, the rest dim. Each segment's
+     tap area is 40px tall around its 2px line, so a thumb can jump
+     straight to any beat. The current beat's name sits under the bar. */
+  .progress {
+    position: absolute;
+    z-index: 4;
+    top: 82px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    gap: 3px;
+  }
+
+  .progress button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 19px 0;
+  }
+
+  .progress i {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    /* 3:1 on every theme, the floor for a state indicator. */
+    opacity: 0.43;
+    transition: opacity 0.4s var(--easing);
+  }
+
+  .progress .is-past i,
+  .progress .is-current i {
+    opacity: 1;
+  }
+
+  .progress button:focus-visible {
+    outline-offset: -12px;
+  }
+
+  /* The next beat, named over the bottom of the band: "Next", its name
+     and an arrow, on a fade of page colour so it reads on any picture.
+     It hangs off the band's own bottom edge rather than the stage's, so
+     it stays on screen where a short phone pins the stage taller than
+     the screen. The 20px inset lines it up with the copy above. */
+  .next-beat {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--plate-top) + var(--plate-h));
+    left: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 30px 20px 20px;
+    font: 400 14px / 1.3 var(--font-primary);
+    letter-spacing: -0.02em;
+    isolation: isolate;
+    transform: translateY(-100%);
+    transition: opacity 0.2s var(--easing),
+      visibility 0s linear 0s;
+  }
+
+  .next-beat::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 110px;
+    background-color: var(--bg);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+    pointer-events: none;
+    transition: background-color var(--dur-theme) var(--easing);
+  }
+
+  .next-beat-pre {
+    opacity: 0.55;
+  }
+
+  .next-beat-label {
+    transition: opacity 0.2s var(--easing);
+  }
+
+  .next-beat.is-swapping .next-beat-label {
+    opacity: 0;
+  }
+
+  .next-beat:focus-visible {
+    outline-offset: -4px;
+  }
+
+  /* The closing beat has no next one, and its footer takes the corner. */
+  .page.is-ending .next-beat {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s var(--easing),
+      visibility 0s linear 0.2s;
+  }
+
+  /* On a phone the copy stands on the page and the plate is a
+     full-bleed band below it (see app.js's solvePhonePlate), so nothing
+     is set over the picture and it no longer needs dimming. */
+  .media-plate {
+    opacity: 1;
+  }
+
+  /* Where the band has to run up under the copy (a short phone), its top
+     fades into the page; --plate-fade is 0 wherever it does not, which
+     leaves the edge hard. */
+  .media-window {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--plate-fade, 0px));
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--plate-fade, 0px));
+  }
+
+  /* The closing beat already lists X, Signal and Telegram as its own
+     buttons, so on a phone the stage footer drops the repeat and keeps
+     to one short row. */
+  .experience > .site-footer .footer-group {
+    display: none;
+  }
+
+  /* The band runs to the bottom edge, so on the closing beat the footer
+     stands on the bottom of the picture. It takes the page colour, faded
+     in across its top padding so the picture dissolves under it rather
+     than being cut; the colour follows the theme cross-fade on exit. */
+  .experience > .site-footer {
+    background-color: var(--bg);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+    transition: opacity var(--dur-theme) var(--easing),
+      visibility 0s linear var(--dur-theme),
+      background-color var(--dur-theme) var(--easing);
+  }
+
+  /* Compact the footer to a wrapped row: on a phone the stage has no
+     spare height to give it. */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 18px;
+    min-height: 0;
+    padding: 18px 20px;
+  }
+
+  .site-footer .copyright {
+    width: auto;
+  }
+
+  .footer-group {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* The project links live in the header nav and on /work/. */
+  .footer-group + .footer-group {
+    display: none;
+  }
+
+  .footer-end {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .doc {
+    padding-top: 128px;
+  }
+
+  .doc-main {
+    width: calc(100% - 40px);
+    margin-left: 20px;
+  }
+
+  .doc .top,
+  .doc .block,
+  .doc .tier,
+  .project-row {
+    display: block;
+  }
+
+  .doc h2 {
+    margin-bottom: 24px;
+  }
+
+  .doc .top .standfirst {
+    margin-top: 28px;
+    font-size: 20px;
+  }
+
+  .doc .top .tagrow {
+    margin-top: 26px;
+  }
+
+  .project-copy {
+    display: block;
+  }
+
+  .project-details {
+    margin-top: 28px;
+  }
+
+  .doc .ptitle {
+    font-size: 30px;
+  }
+
+  .doc .top {
+    margin-bottom: 72px;
+  }
+
+  .doc .block,
+  .doc .tier {
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+  }
+
+  .doc .lede {
+    font-size: 20px;
+  }
+
+  .doc a.card {
+    padding: 22px 4px;
+  }
+
+  .doc .card-title {
+    font-size: 20px;
+  }
+
+  .doc .pnav {
+    display: grid;
+    gap: 24px;
+  }
+
+  .doc .pnav .next {
+    text-align: left;
+  }
+
+  .introduction {
+    display: block;
+    width: calc(100% - 40px);
+    margin-left: 20px;
+  }
+
+  .introduction h1 {
+    font-size: 30px;
+  }
+
+  .introduction p {
+    margin-top: 32px;
+    font-size: 20px;
+  }
+
+  .hero {
+    width: calc(100% - 40px);
+    height: clamp(190px, 58vw, 300px);
+    margin-top: 64px;
+  }
+
+  .project-list {
+    width: calc(100% - 40px);
+    max-width: none;
+    margin: 96px 20px 0;
+  }
+
+  .project-row {
+    margin-bottom: 64px;
+    padding-bottom: 48px;
+  }
+
+  .project-media {
+    margin-top: 42px;
+  }
+
+  .learn-more {
+    margin-top: 24px;
+  }
+
+  .doc-footer {
+    margin-top: 96px;
+  }
+}
+
+/* Very large screens: the copy, and the plate solved from it, grow with
+   the viewport instead of stopping at a laptop's size. */
+@media (min-width: 1800px) and (min-height: 900px) {
+  :root {
+    --copy-w: min(1000px, 46vw);
+    --copy-fs: clamp(58px, 3.4vw, 88px);
+    --sub-fs: clamp(19px, 1.05vw, 26px);
+    --sub-mt: 36px;
+  }
+
+  .sections button {
+    font-size: 18px;
+  }
+}
+
+/* Short phones bring the type down so the copy leaves the picture room. */
+@media (max-width: 760px) and (min-height: 501px) and (max-height: 700px) {
+  :root {
+    --copy-fs: clamp(26px, 7vw, 32px);
+    --sub-fs: 15px;
+    --sub-mt: 16px;
+  }
+}
+
+/* The shortest phones (iPhone SE and mini in Safari, 320x568) also pull
+   the chrome up. The stage stays exactly one screen tall: an earlier pin
+   to 760px left the closing footer below the screen and let a shared
+   section link scroll the whole layout. */
+@media (max-width: 760px) and (min-height: 501px) and (max-height: 620px) {
+  :root {
+    --copy-fs: clamp(24px, 6.6vw, 28px);
+    --sub-fs: 14px;
+    --sub-mt: 12px;
+  }
+
+  .site-header {
+    top: 14px;
+  }
+
+  .progress {
+    top: 54px;
+  }
+
+  .sections {
+    top: 92px;
+  }
+
+  .work-marks {
+    gap: 10px 26px;
+    margin-top: 20px;
+  }
+
+  .work-marks .mark-10bips {
+    height: 28px;
+  }
+
+  .work-marks .mark-nijinn {
+    height: 24px;
+  }
+
+  .work-marks .mark-blueprints {
+    height: 21px;
+  }
+
+  .work-marks .mark-touchmarket {
+    height: 18px;
+  }
+}
+
+/* Tall phones have room to spare between the copy and the picture, so
+   the headline grows into it rather than leaving a gap. */
+@media (max-width: 760px) and (min-height: 820px) {
+  :root {
+    --copy-fs: clamp(32px, 8.4vw, 46px);
+    --sub-fs: 17px;
+  }
+}
+
+/* Portrait tablets take the stacked layout too (copy on the page, the
+   picture full-bleed below it), at desktop insets and a larger type. */
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1024px) {
+  :root {
+    --inset: 40px;
+    --copy-left: 40px;
+    --copy-w: calc(100% - 80px);
+    --copy-fs: clamp(40px, 6vw, 58px);
+    --sub-fs: 19px;
+    --sub-mt: 26px;
+  }
+
+  .site-header {
+    top: 29px;
+  }
+
+  .progress {
+    top: 96px;
+    left: 40px;
+    right: 40px;
+  }
+
+  .sections {
+    top: 144px;
+    left: 40px;
+    right: 40px;
+  }
+
+  .sections button {
+    font-size: 14px;
+  }
+
+  .next-beat {
+    padding: 34px 40px 28px;
+    font-size: 16px;
+  }
+
+  .site-footer {
+    padding: 22px 40px;
+  }
+}
+
+/* A phone on its side, or any screen 500px tall or less in landscape.
+   The stacked layout has no height to stack in, so the picture fills the
+   screen's height at its own aspect on the right, dimmed as on a desktop,
+   and the copy stands over its left side. The left edge of the picture
+   fades into the page so the copy does not sit across a hard seam.
+   app.js's solveLandscapePlate places it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --inset: 32px;
+    --copy-left: 32px;
+    --copy-w: min(540px, 66vw);
+    --copy-fs: clamp(20px, 6.8vh, 32px);
+    --copy-lh: 1.1;
+    --sub-fs: 14px;
+    --sub-mt: 10px;
+    --mark-band-h: 1.1em;
+  }
+
+  .site-header {
+    top: 12px;
+  }
+
+  .progress {
+    top: 44px;
+    left: 32px;
+    right: 32px;
+  }
+
+  .sections {
+    top: 80px;
+    left: 32px;
+    right: 32px;
+  }
+
+  .media-plate {
+    opacity: var(--plate-op, 0.3);
+  }
+
+  .media-window {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 120px);
+    mask-image: linear-gradient(to right, transparent 0, #000 120px);
+  }
+
+  .next-beat {
+    padding: 22px 32px 14px;
+    font-size: 13px;
+  }
+
+  .next-beat::before {
+    height: 64px;
+  }
+
+  .actions {
+    margin-top: 14px;
+  }
+
+  .work-marks {
+    gap: 8px 24px;
+    margin-top: 14px;
+  }
+
+  .work-marks .mark-10bips {
+    height: 24px;
+  }
+
+  .work-marks .mark-nijinn {
+    height: 21px;
+  }
+
+  .work-marks .mark-blueprints {
+    height: 18px;
+  }
+
+  .work-marks .mark-touchmarket {
+    height: 15px;
+  }
+
+  .site-footer {
+    padding: 14px 32px;
+  }
+}
+
+/* Touch screens that keep the desktop layout (a tablet in landscape):
+   the beat list's rows grow to a finger's height. */
+@media (pointer: coarse) and (min-width: 761px) and (min-height: 501px) and (orientation: landscape) {
+  .sections {
+    top: calc(var(--nav-top) - 14px);
+    gap: 0;
+  }
+
+  .sections button {
+    padding: 14px 0;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .copy,
+  .media-plate,
+  .glow {
+    transition: none;
+  }
+
+  .glow-a,
+  .glow-b {
+    animation: none;
+  }
+}

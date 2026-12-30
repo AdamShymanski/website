@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A market on how wrong the market is · Open Problems</title>
+    <meta name="description" content="Layer one prices an event. Layer two prices whether layer one is right. Layer three prices layer two. Does the tower settle on the truth, on something else, or never?" />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/meta-markets.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="A market on how wrong the market is" />
+    <meta property="og:description" content="Layer one prices an event. Layer two prices whether layer one is right. The only tower I found settled below the truth." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/meta-markets.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>09
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 09 · Recursive meta-markets · 4&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">A market on how wrong the market is.</h1>
+        <p class="standfirst">
+          Layer one prices an event. Layer two prices whether layer one is
+          right. Layer three prices layer two. The tower might settle on the
+          truth, settle on something else, swing forever, or dissolve into
+          noise. I have not found anyone who knows which.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Theory</span>
+          <span class="tag">Simulation</span>
+          <span class="tag">My pick</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          A prediction market gives you a probability. The natural next question
+          is how much to trust it, and the prediction market answer to any
+          question is to open a market on it. So you open a second market on
+          whether the first one is right.
+        </p>
+        <p>
+          Then the same question applies to the second market, so you open a
+          third. You can keep going as long as you like. It stops being a
+          gimmick when traders start reading the layer above. If layer two says
+          layer one is too confident, people in layer one change their bets, and
+          then layer two has to change as well. Now it is a loop.
+        </p>
+        <p>
+          Four things could happen. The layers correct each other and the whole
+          tower settles on the truth, which would be a forecast that checks
+          itself, and genuinely useful. Or it settles on the wrong number and
+          stays there. Or the layers push each other back and forth and never
+          settle. Or the noise builds up until the top layer means nothing.
+        </p>
+        <p>
+          Someone has built a toy. In 2024 a play-money market on Manifold
+          stacked ten layers, each paying out the price of the one before. The
+          first layer was certain to pay, so every layer should have read close
+          to 100%. The prices slid to about 91% by layer seven and stayed there.
+          That is the second ending. Only ten people traded it, so it proves
+          nothing, but it is the only tower I have found.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          The first question is what layer two pays on. It cannot be whether one
+          market had the right probability, because nobody ever sees that
+          number. It can be about a large group: over 5,000 layer one markets,
+          does the average gap between price and hit rate stay under 3 points?
+          Layer three then asks the same about a large group of layer two
+          markets, so the tower gets expensive fast. Information flows up,
+          because each layer settles on the one below. Incentives flow down,
+          because anyone betting that layer one is wrong has a reason to go and
+          make it wrong.
+        </p>
+        <p>
+          There is a cousin that would be easier to sell: a VIX for prediction
+          markets, a contract on how much a probability will move before it
+          settles. The two are related. An honest price can only be expected to
+          move so much, so extra movement is a sign of error. The idea has been
+          proposed, and tried in small play-money markets.
+        </p>
+        <p>
+          Four things should decide how the tower behaves: how many traders
+          there are, how good their information is, how much liquidity sits at
+          each layer, and how correlated the traders are. Liquidity and
+          correlation are the two I would watch. Traders who err together can
+          settle the tower on the wrong number. Traders who react together, in
+          layers that push each other hard, can make it swing.
+        </p>
+        <p>
+          Robin Hanson noted that when markets predict later markets, it is a
+          hard question where in the chain to measure calibration, and he left
+          it there. This is my pick of the ten. This page is all I have
+          published on it, which is the largest gap between what I have thought
+          about and what I have said out loud.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          Take one round of trading across all layers as a map from prices to
+          prices. If that map is a contraction, Banach's theorem gives one fixed
+          point, reached from any start. That would prove the prices settle. It
+          would not prove they settle on the truth. I have not found conditions
+          under which it contracts. The obvious place to look is the liquidity
+          parameter <code>b</code> in LMSR, which sets how far an order moves
+          the price, and so how strongly one layer pushes the next.
+        </p>
+        <p>
+          There is theory nearby. Srinivasan, Karger and Chen show that honest
+          reporting can be an equilibrium even when a market pays on its own
+          final forecast. Peter Cotton argues in a 2026 draft that a chain is
+          sound only if an outside outcome anchors every stage. The Manifold
+          tower had an anchor only at the bottom.
+        </p>
+        <p>
+          The result worth having is a phase diagram. Axes: number of traders,
+          information quality, liquidity ratio between layers, trader
+          correlation. Regions: settles on the truth, settles somewhere else,
+          cycles, noise. It would work like the chart that tells you when water
+          is ice, liquid or steam.
+        </p>
+        <p>
+          The contract has to be fixed first. What exactly does layer two pay
+          on, over what horizon, and does the delay between layers let someone
+          profit without knowing anything? Those choices change the mechanism,
+          so simulation results mean little until they are pinned down.
+        </p>
+        <p>
+          The smallest useful version is three layers in code, with synthetic
+          traders and two parameters to sweep. A weekend for the first plot, a
+          month for one you can defend. A simulation also gives you the one
+          thing a real market never does, which is the true probability.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Pin down the contract. Payout, horizon and the delay between layers
+            all change the dynamics, so a result without a stated contract is
+            not a result.
+          </li>
+          <li>
+            Build the three-layer toy. Synthetic traders, LMSR at each layer,
+            layer two paying on how well a batch of layer one markets matched
+            what happened.
+          </li>
+          <li>
+            Sweep two parameters and look for a boundary. Trader correlation and
+            liquidity are the pair I would start with.
+          </li>
+          <li>
+            Make it live and small on Manifold. "Will this year's markets, taken
+            together, be calibrated to within X points" is a real meta-market
+            and takes an afternoon to open. Someone ran a version in 2022, so
+            there is a template.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          A phase diagram with a boundary on it, plus an interactive demo. The
+          essay writes itself once the plot exists.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://manifold.markets/JiaheLiu/in-a-month-the-first-option-resolve" target="_blank" rel="noopener">The ten-layer market, 2024</a>
+            <span class="t">Manifold, play money</span>
+          </li>
+          <li>
+            <a class="a" href="https://manifold.markets/vluzko/at-market-midpoint-will-manifold-be" target="_blank" rel="noopener">A calibration market, 2022</a>
+            <span class="t">will Manifold be well calibrated</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.overcomingbias.com/p/meta-jury-markets" target="_blank" rel="noopener">Hanson, Meta Jury Markets</a>
+            <span class="t">the question he left open</span>
+          </li>
+          <li>
+            <a class="a" href="https://arxiv.org/abs/2306.04305" target="_blank" rel="noopener">Srinivasan, Karger and Chen</a>
+            <span class="t">markets that settle on themselves</span>
+          </li>
+          <li>
+            <a class="a" href="https://mechanisms.microprediction.org/papers/multi-stage-solicitation.html" target="_blank" rel="noopener">Cotton, 2026 draft</a>
+            <span class="t">why each stage needs an anchor</span>
+          </li>
+          <li>
+            <a class="a" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7705802" target="_blank" rel="noopener">Adrian, Camerer and Camerer, 2026</a>
+            <span class="t">extra movement in real prices</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/shadow-coordination.html">04 Thousands of traders, one opinion</a>
+            <span class="t">how to measure traders who err together</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/resolution-independence.html">06 The referee holds a position</a>
+            <span class="t">who settles the outcomes every layer is scored on</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/decision-selection-bias.html">
+          <span class="dir">Previous</span>08 Decision markets can answer the wrong question
+        </a>
+        <a class="next" href="/problems/combinatorial-makers.html">
+          <span class="dir">Next</span>10 The ifs in science have no price
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>

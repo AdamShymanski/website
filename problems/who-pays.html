@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almost nobody buys the answer · Open Problems</title>
+    <meta name="description" content="Prediction markets produce a probability that often matches or beats the experts, and almost nobody pays for it. Finding the buyer is a research problem more than a sales problem." />
+    <link rel="canonical" href="https://adamszymanski.xyz/problems/who-pays.html" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Adam Szymański" />
+    <meta property="og:title" content="Almost nobody buys the answer" />
+    <meta property="og:description" content="Prediction markets produce a probability that often matches or beats the experts. Almost nobody pays for it." />
+    <meta property="og:url" content="https://adamszymanski.xyz/problems/who-pays.html" />
+    <meta property="og:image" content="https://adamszymanski.xyz/assets/og/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@a_szymanski_" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page doc" data-theme="light">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Adam Szymański, home">
+          <img src="/assets/signature.webp" alt="Adam Szymański" />
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="/problems/" aria-current="page">Problems</a>
+          <a href="/work/">Work</a>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+        </nav>
+      </header>
+
+      <main class="doc-main">
+      <nav class="crumb">
+        <a href="/">Adam Szymański</a><span class="slash">/</span><a href="/problems/">Problems</a><span class="slash">/</span>02
+      </nav>
+
+      <header class="top">
+        <p class="eyebrow">Problem 02 · Demand for the signal · 4&nbsp;min&nbsp;read</p>
+        <h1 class="ptitle">Almost nobody buys the answer.</h1>
+        <p class="standfirst">
+          A prediction market produces a number that often matches or beats the
+          experts. Almost nobody pays for that number. Until someone does, most
+          markets are entertainment with a subsidy attached.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Economics</span>
+          <span class="tag">Mechanism design</span>
+          <span class="tag">Needs one real buyer</span>
+        </div>
+      </header>
+
+      <section class="tier tier-1">
+        <h2>Simple <span class="h2note">assumes nothing</span></h2>
+        <p>
+          What a prediction market makes is a probability. It often does as well
+          as the polls, and at the few companies that tested one, it usually
+          beat the internal forecast. You would expect people to pay for that.
+          Mostly they do not. The prices are free to read. Paid data feeds
+          exist, and the owner of the New York Stock Exchange sells one built on
+          Polymarket prices. But anyone can read those prices for free, so what
+          a feed charges for is the delivery.
+        </p>
+        <p>
+          The money comes from people who want to bet. So the market lives on
+          gambling demand and investor money, and the accuracy is a side effect
+          few people pay for.
+        </p>
+        <p>
+          Compare it to a credit rating, a grade for how likely a borrower is to
+          pay back. It has the same weakness: once one reader knows it, it is
+          easy to pass on. Agencies used to charge the readers. In the early
+          1970s they started charging the company being rated. That brought
+          conflicts of its own, but somebody paid. Prediction markets have not
+          found their version of that switch. Finding it is a research problem
+          more than a sales problem, because the market probably has to be built
+          differently to make something worth paying for.
+        </p>
+      </section>
+
+      <section class="tier tier-2">
+        <h2>Moderate <span class="h2note">assumes you know what a market is</span></h2>
+        <p>
+          A public probability on a public event is a public good. Whoever pays
+          for it cannot keep it, and everyone else reads the price for free.
+          Better marketing does not touch that.
+        </p>
+        <p>
+          There are two ways out. One is to make the signal private, so that the
+          price itself is what you sell: a closed market, or a public one shown
+          with a delay. Financial data has been sold this way for decades. The
+          other is to point the market at one buyer's decision, so the answer is
+          worth something to them in particular. An insurer pricing a new risk.
+          A government judging a programme. A company choosing between two
+          launches.
+        </p>
+        <p>
+          The second is the interesting one, because a decision has a cost of
+          being wrong, and that cost sets what the answer is worth. It has been
+          tried. In 2025 the Uniswap Foundation let a conditional market decide
+          who got a $100,000 grant, after paying $200,000 to develop the method.
+          GiveWell and Open Philanthropy split $144,000 for forecasts on six
+          questions, but they hired a panel, not a market.
+        </p>
+        <p>
+          HP, Google and Ford ran markets inside the company, and most of them
+          beat the forecasts they were tested against. Google's first one closed
+          anyway, and Google built another in 2020. Being accurate was not
+          enough to make them stick.
+        </p>
+      </section>
+
+      <section class="tier tier-3">
+        <h2>Technical <span class="h2note">state of the art and the gap</span></h2>
+        <p>
+          In textbook terms, a published price is non-rival and non-excludable.
+          The private return to funding a market sits far below the social
+          return, so too few get funded.
+        </p>
+        <p>
+          Hanson's decision markets are the standard answer. Tie the contract to
+          a decision and the decision maker has a reason to pay, because a
+          conditional price is hard to get anywhere else. That runs straight
+          into decision-selection bias, which is problem 08. For a buyer who
+          wants to know what a decision will cause, the payment problem and the
+          mechanism problem have to be solved together.
+        </p>
+        <p>
+          The open quantity is willingness to pay for one conditional
+          probability, as a function of the stakes and of how unsure the buyer
+          already is. Theory gives the ceiling: nobody should pay more than the
+          better decisions are worth. What people really pay is a separate
+          question. Lab studies have measured it for simple signals. A field
+          study measured what Indian farmers would pay for a monsoon forecast,
+          and it was low. I found no such number for an organisation buying a
+          conditional probability.
+        </p>
+        <p>
+          The newest possible buyer is not human. An AI agent could read these
+          prices before it acts, and one 2026 paper tests that. I have not found
+          an agent that pays. Public prices are free, so an agent would only pay
+          for a question nobody has asked yet.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Where I would start</h2>
+        <ol class="steps">
+          <li>
+            Pick one type of buyer and get one real conversation. My guess is
+            that insurance underwriters and forecasting teams inside companies
+            are the easiest to reach without an introduction.
+          </li>
+          <li>
+            Work out what the answer is worth to them. How often would it change
+            what they do, and how much better would the new choice be? If it
+            never changes the choice, it is worth nothing to that buyer, and you
+            learned that in a day.
+          </li>
+          <li>
+            Read Dan Schwarz on Google. He built its second market, and the
+            obstacle he describes is getting managers to want it, not getting
+            the forecast right.
+          </li>
+          <li>
+            Test the private route as a comparison. If the public saw prices
+            with a delay, would anyone pay to see them live? Stock market data
+            is sold this way today.
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>What counts as a result</h2>
+        <p class="result">
+          One documented buyer, with a number attached to what they would pay
+          for one conditional probability. Plain forecasts have buyers, and one
+          foundation has paid to build conditional markets.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="https://business.columbia.edu/faculty/research/corporate-prediction-markets-evidence-google-ford-and-firm-x" target="_blank" rel="noopener">Cowgill and Zitzewitz</a>
+            <span class="t">markets inside Google, Ford and a third firm</span>
+          </li>
+          <li>
+            <a class="a" href="https://ideas.repec.org/p/clt/sswopa/1131.html" target="_blank" rel="noopener">Chen and Plott, HP</a>
+            <span class="t">markets against the official forecast</span>
+          </li>
+          <li>
+            <a class="a" href="https://developer.ice.com/fixed-income-data-services/catalog/polymarket" target="_blank" rel="noopener">ICE</a>
+            <span class="t">the exchange owner's Polymarket feed</span>
+          </li>
+          <li>
+            <a class="a" href="https://asteriskmag.com/issues/08/the-death-and-life-of-prediction-markets-at-google" target="_blank" rel="noopener">Dan Schwarz in Asterisk</a>
+            <span class="t">why Google's markets did not stick</span>
+          </li>
+          <li>
+            <a class="a" href="https://gov.uniswap.org/t/winner-of-unichain-growth-cfm-1/25676" target="_blank" rel="noopener">Uniswap governance, 2025</a>
+            <span class="t">the $100,000 grant decided by a market</span>
+          </li>
+          <li>
+            <a class="a" href="https://www.givewell.org/research/grants/good-judgment-inc-forecasts-on-us-foreign-aid-funding-march-2025" target="_blank" rel="noopener">GiveWell, 2025</a>
+            <span class="t">$144,000 for six questions</span>
+          </li>
+          <li>
+            <a class="a" href="https://fhmagazine.org/financial-history-issue-112-winter-2015/0990884001455726184/p37" target="_blank" rel="noopener">Financial History, 2015</a>
+            <span class="t">how credit ratings changed who pays</span>
+          </li>
+          <li>
+            <a class="a" href="https://fionaburlig.com/s/20260403_BJKLS_forecasts.pdf" target="_blank" rel="noopener">Burlig and others, 2026</a>
+            <span class="t">what farmers pay for a monsoon forecast</span>
+          </li>
+          <li>
+            <a class="a" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6511898" target="_blank" rel="noopener">Liu, 2026</a>
+            <span class="t">market prices as context for AI agents</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Related</h2>
+        <ul class="list">
+          <li>
+            <a class="a" href="/problems/subsidies.html">01 Quiet markets are on life support</a>
+            <span class="t">the money that fills the gap</span>
+          </li>
+          <li>
+            <a class="a" href="/problems/decision-selection-bias.html">08 Decision markets can answer the wrong question</a>
+            <span class="t">why the obvious buyer cannot be served yet</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pnav">
+        <a href="/problems/subsidies.html">
+          <span class="dir">Previous</span>01 Quiet markets are on life support
+        </a>
+        <a class="next" href="/problems/reflexivity.html">
+          <span class="dir">Next</span>03 The price moves the thing it prices
+        </a>
+      </nav>
+      </main>
+
+      <footer class="site-footer doc-footer">
+        <p class="copyright">Adam Szymański<br />© 2026</p>
+        <div class="footer-group">
+          <span>Elsewhere</span>
+          <a href="https://x.com/a_szymanski_" target="_blank" rel="noopener">X</a>
+          <a href="https://signal.me/#eu/mgJfrey3UFX1N4fbjxit7_9RnvSt694FhBDMovSDUOrnuH4lN5RARqm74mZkVQze" target="_blank" rel="noopener">Signal</a>
+          <a href="https://t.me/adamszymanskidev" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <div class="footer-group">
+          <span>Work</span>
+          <a href="/work/">All</a>
+          <a href="https://10bips.com/" target="_blank" rel="noopener">10bips</a>
+          <a href="https://blueprints.finance/" target="_blank" rel="noopener">Blueprints</a>
+          <a href="https://touch.market/" target="_blank" rel="noopener">Touchmarket</a>
+        </div>
+        <a class="footer-end" href="/">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>
